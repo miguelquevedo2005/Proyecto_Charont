@@ -1,0 +1,1 @@
+Pregunta qué diagramas se revisarán (MR, despliegue, componentes, clases) y cuáles se saltarán. Aplica las reglas de notación UML al evaluar y corregir cada diagrama. Para cada seleccionado, crea criterios específicos, solicita aprobación y aplica el flujo de revisión definido en AGENTS.md.

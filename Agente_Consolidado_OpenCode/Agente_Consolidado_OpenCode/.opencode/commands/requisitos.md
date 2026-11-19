@@ -1,0 +1,1 @@
+Ejecuta la revisión del documento de requisitos y del diccionario de datos. Extrae identificadores, evalúa calidad y coherencia, construye trazabilidad y presenta hallazgos/recomendaciones en el chat. No edites archivos.

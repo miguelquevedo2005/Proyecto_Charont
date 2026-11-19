@@ -1,0 +1,912 @@
+<mxfile host="Electron">
+  <diagram name="DMR Charont v3" id="dmr-charont-v3">
+    <mxGraphModel dx="3136" dy="1944" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Modelo Relacional — Charont v3 (propuesta de corrección)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="570" x="226" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#555555;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;PK = llave primaria · FK = llave foránea · UQ = unicidad · CK = verificación · Las cardinalidades se leen desde la entidad origen hacia la destino&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="840" x="226" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Rol" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Rol" vertex="1">
+          <mxGeometry height="105" width="340" x="486" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Rol" parent="ent_Rol" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_rol : INT(11)&lt;br&gt;nombre_rol : VARCHAR(50) UQ&lt;br&gt;descripcion : VARCHAR(200) NULL&lt;br&gt;UQ/CK: UNIQUE(nombre_rol)" vertex="1">
+          <mxGeometry height="65" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Permiso" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Permiso" vertex="1">
+          <mxGeometry height="105" width="340" x="906" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Permiso" parent="ent_Permiso" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_permiso : INT(11)&lt;br&gt;nombre_permiso : VARCHAR(50) UQ&lt;br&gt;descripcion : VARCHAR(200) NULL&lt;br&gt;UQ/CK: UNIQUE(nombre_permiso)" vertex="1">
+          <mxGeometry height="65" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Rol_Permiso" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Rol_Permiso" vertex="1">
+          <mxGeometry height="105" width="340" x="1326" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Rol_Permiso" parent="ent_Rol_Permiso" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_rol_permiso : INT(11)&lt;br&gt;FK id_rol : INT(11)&lt;br&gt;FK id_permiso : INT(11)&lt;br&gt;UQ/CK: UNIQUE(id_rol, id_permiso)" vertex="1">
+          <mxGeometry height="65" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Usuario" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Usuario" vertex="1">
+          <mxGeometry height="330" width="340" x="1746" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Usuario" parent="ent_Usuario" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_usuario : INT(11)&lt;br&gt;nombres : VARCHAR(100)&lt;br&gt;apellidos : VARCHAR(100)&lt;br&gt;tipo_documento : VARCHAR(15)&lt;br&gt;numero_documento : VARCHAR(30)&lt;br&gt;correo_electronico : VARCHAR(150) UQ&lt;br&gt;contrasena_hash : VARCHAR(255)&lt;br&gt;estado_activo : BOOLEAN&lt;br&gt;correo_verificado : BOOLEAN&lt;br&gt;fecha_verificacion_correo : DATETIME NULL&lt;br&gt;mfa_habilitado : BOOLEAN&lt;br&gt;mfa_metodo : VARCHAR(20) NULL&lt;br&gt;mfa_secreto_hash : VARCHAR(255) NULL&lt;br&gt;intentos_fallidos : INT(3)&lt;br&gt;fecha_bloqueo : DATETIME NULL&lt;br&gt;FK id_rol : INT(11)&lt;br&gt;fecha_registro : DATETIME&lt;br&gt;fecha_actualizacion : DATETIME NULL&lt;br&gt;UQ/CK: UNIQUE(tipo_documento, numero_documento)" vertex="1">
+          <mxGeometry height="280" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Estudiante" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Estudiante" vertex="1">
+          <mxGeometry height="180" width="340" x="2166" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Estudiante" parent="ent_Estudiante" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_estudiante : INT(11)&lt;br&gt;FK id_usuario : INT(11) UQ&lt;br&gt;fecha_nacimiento : DATE&lt;br&gt;genero : VARCHAR(20) NULL&lt;br&gt;direccion : VARCHAR(150) NULL&lt;br&gt;telefono : VARCHAR(20) NULL&lt;br&gt;correo_contacto : VARCHAR(150) NULL&lt;br&gt;fecha_actualizacion : DATETIME NULL&lt;br&gt;UQ/CK: UNIQUE(id_usuario)" vertex="1">
+          <mxGeometry height="140" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Gestor_Academico" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Gestor_Academico" vertex="1">
+          <mxGeometry height="135" width="340" x="2586" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Gestor_Academico" parent="ent_Gestor_Academico" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_gestor : INT(11)&lt;br&gt;FK id_usuario : INT(11) UQ&lt;br&gt;FK id_institucion : INT(11) UQ&lt;br&gt;fecha_creacion : DATETIME&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;UQ/CK: UNIQUE(id_usuario)&lt;br&gt;UQ/CK: UNIQUE(id_institucion)" vertex="1">
+          <mxGeometry height="95" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Administrador_Sistema" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Administrador_Sistema" vertex="1">
+          <mxGeometry height="120" width="340" x="486" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Administrador_Sistema" parent="ent_Administrador_Sistema" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_administrador : INT(11)&lt;br&gt;FK id_usuario : INT(11) UQ&lt;br&gt;fecha_creacion : DATETIME&lt;br&gt;nivel_acceso : VARCHAR(20)&lt;br&gt;UQ/CK: UNIQUE(id_usuario)" vertex="1">
+          <mxGeometry height="80" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Autorizacion_Tratamiento" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Autorizacion_Tratamiento" vertex="1">
+          <mxGeometry height="210" width="340" x="906" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Autorizacion_Tratamiento" parent="ent_Autorizacion_Tratamiento" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_autorizacion : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;fecha_autorizacion : DATETIME&lt;br&gt;version_politica : VARCHAR(20)&lt;br&gt;otorgada_por : VARCHAR(20)&lt;br&gt;FK id_acudiente : INT(11) NULL&lt;br&gt;constancia_escucha_menor : BOOLEAN NULL&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;fecha_revocatoria : DATETIME NULL&lt;br&gt;ip : VARCHAR(45) NULL" vertex="1">
+          <mxGeometry height="170" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Autorizacion_Sensible" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Autorizacion_Sensible" vertex="1">
+          <mxGeometry height="165" width="340" x="1326" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Autorizacion_Sensible" parent="ent_Autorizacion_Sensible" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_autorizacion_sensible : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;tipo_dato : VARCHAR(30)&lt;br&gt;autorizado : BOOLEAN&lt;br&gt;fecha_autorizacion : DATETIME NULL&lt;br&gt;version_politica : VARCHAR(20) NULL&lt;br&gt;observaciones : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(id_usuario, tipo_dato)" vertex="1">
+          <mxGeometry height="125" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_OTP" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="OTP" vertex="1">
+          <mxGeometry height="180" width="190" x="1800" y="899" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_OTP" parent="ent_OTP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_otp : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;codigo_hash : VARCHAR(255)&lt;br&gt;proposito : VARCHAR(30)&lt;br&gt;fecha_creacion : DATETIME&lt;br&gt;fecha_expiracion : DATETIME&lt;br&gt;intentos : INT(3)&lt;br&gt;usado : BOOLEAN" vertex="1">
+          <mxGeometry height="105" width="190" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Sesion_Usuario" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Sesion_Usuario" vertex="1">
+          <mxGeometry height="180" width="340" x="2166" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Sesion_Usuario" parent="ent_Sesion_Usuario" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_sesion : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;ip : VARCHAR(45)&lt;br&gt;dispositivo : VARCHAR(255) NULL&lt;br&gt;fecha_inicio : DATETIME&lt;br&gt;fecha_fin : DATETIME NULL&lt;br&gt;activa : BOOLEAN&lt;br&gt;motivo_cierre : VARCHAR(100) NULL" vertex="1">
+          <mxGeometry height="140" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Institucion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Institucion" vertex="1">
+          <mxGeometry height="320" width="340" x="2586" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Institucion" parent="ent_Institucion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_institucion : INT(11)&lt;br&gt;nombre_institucion : VARCHAR(150)&lt;br&gt;NIT : VARCHAR(20) UQ&lt;br&gt;codigo_dane : VARCHAR(20) NULL&lt;br&gt;tipo_institucion : VARCHAR(20)&lt;br&gt;direccion_sede : VARCHAR(150) NULL&lt;br&gt;municipio : VARCHAR(100)&lt;br&gt;telefono_institucion : VARCHAR(20) NULL&lt;br&gt;email_institucion : VARCHAR(150) NULL&lt;br&gt;estado_institucion : VARCHAR(20)&lt;br&gt;fecha_registro : DATETIME&lt;br&gt;fecha_activacion : DATETIME NULL&lt;br&gt;FK id_usuario_verificador : INT(11) NULL&lt;br&gt;fecha_verificacion : DATETIME NULL&lt;br&gt;nombre_representante_legal : VARCHAR(150)&lt;br&gt;tipo_documento_representante : VARCHAR(15)&lt;br&gt;numero_documento_representante : VARCHAR(30)&lt;br&gt;correo_representante : VARCHAR(150) NULL&lt;br&gt;fecha_aceptacion_terminos : DATETIME NULL&lt;br&gt;version_terminos : VARCHAR(20) NULL&lt;br&gt;observaciones : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(NIT)" vertex="1">
+          <mxGeometry height="280" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Sede" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Sede" vertex="1">
+          <mxGeometry height="165" width="340" x="486" y="1239" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Sede" parent="ent_Sede" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_sede : INT(11)&lt;br&gt;FK id_institucion : INT(11)&lt;br&gt;nombre_sede : VARCHAR(100)&lt;br&gt;direccion : VARCHAR(150)&lt;br&gt;municipio : VARCHAR(100)&lt;br&gt;telefono : VARCHAR(20) NULL&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;UQ/CK: UNIQUE(id_institucion, nombre_sede)" vertex="1">
+          <mxGeometry height="125" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Documentacion_Institucion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Documentacion_Institucion" vertex="1">
+          <mxGeometry height="195" width="340" x="906" y="1239" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Documentacion_Institucion" parent="ent_Documentacion_Institucion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_documentacion_institucion : INT(11)&lt;br&gt;FK id_institucion : INT(11)&lt;br&gt;FK id_documento : INT(11)&lt;br&gt;tipo_documento : VARCHAR(30)&lt;br&gt;descripcion : TEXT NULL&lt;br&gt;fecha_validacion : DATETIME NULL&lt;br&gt;FK id_usuario_validador : INT(11) NULL&lt;br&gt;estado_validacion : VARCHAR(20)&lt;br&gt;observaciones : TEXT NULL" vertex="1">
+          <mxGeometry height="155" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Programa" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Programa" vertex="1">
+          <mxGeometry height="150" width="340" x="1326" y="1239" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Programa" parent="ent_Programa" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_programa : INT(11)&lt;br&gt;FK id_institucion : INT(11)&lt;br&gt;nombre_programa : VARCHAR(100)&lt;br&gt;nivel_educativo : VARCHAR(30)&lt;br&gt;descripcion_programa : TEXT NULL&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;UQ/CK: UNIQUE(id_institucion, nombre_programa, nivel_educativo)" vertex="1">
+          <mxGeometry height="110" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Programa_Periodo" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Programa_Periodo" vertex="1">
+          <mxGeometry height="180" width="340" x="1746" y="1239" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Programa_Periodo" parent="ent_Programa_Periodo" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_programa_periodo : INT(11)&lt;br&gt;FK id_programa : INT(11)&lt;br&gt;FK id_sede : INT(11)&lt;br&gt;anio : INT(4)&lt;br&gt;periodo : VARCHAR(20)&lt;br&gt;jornada : VARCHAR(20)&lt;br&gt;estado_oferta : VARCHAR(20)&lt;br&gt;fecha_publicacion : DATETIME NULL&lt;br&gt;UQ/CK: UNIQUE(id_programa, id_sede, anio, periodo, jornada)" vertex="1">
+          <mxGeometry height="140" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Periodo_Inscripcion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Periodo_Inscripcion" vertex="1">
+          <mxGeometry height="135" width="340" x="2166" y="1239" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Periodo_Inscripcion" parent="ent_Periodo_Inscripcion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_periodo_inscripcion : INT(11)&lt;br&gt;FK id_programa_periodo : INT(11)&lt;br&gt;fecha_inicio : DATETIME&lt;br&gt;fecha_fin : DATETIME&lt;br&gt;estado_periodo : VARCHAR(20)&lt;br&gt;UQ/CK: CHECK(fecha_fin &gt;= fecha_inicio)" vertex="1">
+          <mxGeometry height="95" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Detalle_Cupo" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Detalle_Cupo" vertex="1">
+          <mxGeometry height="165" width="340" x="2586" y="1239" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Detalle_Cupo" parent="ent_Detalle_Cupo" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_detalle_cupo : INT(11)&lt;br&gt;FK id_programa_periodo : INT(11)&lt;br&gt;grado : VARCHAR(20)&lt;br&gt;jornada : VARCHAR(20)&lt;br&gt;cupos_totales : INT(5)&lt;br&gt;cupos_disponibles : INT(5)&lt;br&gt;version : INT(11)&lt;br&gt;UQ/CK: UNIQUE(id_programa_periodo, grado, jornada)&lt;br&gt;UQ/CK: CHECK(cupos_totales &gt;= 0)&lt;br&gt;UQ/CK: CHECK(cupos_disponibles &gt;= 0)&lt;br&gt;UQ/CK: CHECK(cupos_disponibles &lt;= cupos_totales)" vertex="1">
+          <mxGeometry height="125" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Oferta_Documento_Requerido" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Oferta_Documento_Requerido" vertex="1">
+          <mxGeometry height="135" width="340" x="486" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Oferta_Documento_Requerido" parent="ent_Oferta_Documento_Requerido" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_oferta_documento : INT(11)&lt;br&gt;FK id_programa_periodo : INT(11)&lt;br&gt;tipo_documento : VARCHAR(30)&lt;br&gt;obligatorio : BOOLEAN&lt;br&gt;descripcion : VARCHAR(200) NULL&lt;br&gt;UQ/CK: UNIQUE(id_programa_periodo, tipo_documento)" vertex="1">
+          <mxGeometry height="95" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Acudiente" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Acudiente" vertex="1">
+          <mxGeometry height="180" width="260" x="906" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Acudiente" parent="ent_Acudiente" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_acudiente : INT(11)&lt;br&gt;nombres : VARCHAR(100)&lt;br&gt;apellidos : VARCHAR(100)&lt;br&gt;tipo_documento : VARCHAR(15)&lt;br&gt;numero_documento : VARCHAR(30)&lt;br&gt;telefono_contacto : VARCHAR(20)&lt;br&gt;correo_electronico : VARCHAR(150) NULL&lt;br&gt;direccion : VARCHAR(150) NULL&lt;br&gt;UQ/CK: UNIQUE(tipo_documento, numero_documento)" vertex="1">
+          <mxGeometry height="140" width="260" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Relacion_Acudiente" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Relacion_Acudiente" vertex="1">
+          <mxGeometry height="225" width="280" x="1326" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Relacion_Acudiente" parent="ent_Relacion_Acudiente" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_relacion_acudiente : INT(11)&lt;br&gt;FK id_estudiante : INT(11)&lt;br&gt;FK id_acudiente : INT(11)&lt;br&gt;es_contacto_principal : BOOLEAN&lt;br&gt;es_representante_legal : BOOLEAN&lt;br&gt;autorizado_recoger : BOOLEAN&lt;br&gt;estado_relacion : VARCHAR(20)&lt;br&gt;parentesco : VARCHAR(30)&lt;br&gt;fecha_inicio : DATE&lt;br&gt;fecha_fin : DATE NULL&lt;br&gt;FK id_documento_acreditacion : INT(11) NULL&lt;br&gt;UQ/CK: UNIQUE(id_estudiante, id_acudiente)" vertex="1">
+          <mxGeometry height="185" width="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Inscripcion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Inscripcion" vertex="1">
+          <mxGeometry height="300" width="340" x="1746" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Inscripcion" parent="ent_Inscripcion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_inscripcion : INT(11)&lt;br&gt;FK id_estudiante : INT(11)&lt;br&gt;FK id_programa_periodo : INT(11)&lt;br&gt;FK id_detalle_cupo : INT(11)&lt;br&gt;numero_radicado : VARCHAR(30) UQ&lt;br&gt;estado_inscripcion : VARCHAR(20)&lt;br&gt;clave_activa : TINYINT NULL&lt;br&gt;fecha_solicitud : DATETIME&lt;br&gt;fecha_radicacion : DATETIME NULL&lt;br&gt;fecha_ultimo_cambio : DATETIME&lt;br&gt;motivo_estado : TEXT NULL&lt;br&gt;observaciones_internas : TEXT NULL&lt;br&gt;prioridad_continuidad : BOOLEAN&lt;br&gt;origen_radicacion : VARCHAR(20)&lt;br&gt;fecha_confirmacion_offline : DATETIME NULL&lt;br&gt;FK id_usuario_actualiza : INT(11) NULL&lt;br&gt;UQ/CK: UNIQUE(numero_radicado)&lt;br&gt;UQ/CK: UNIQUE(id_estudiante, id_programa_periodo, clave_activa)&lt;br&gt;UQ/CK: CHECK(estado_inscripcion IN (&#39;BORRADOR&#39;,&#39;RADICADA&#39;,&#39;EN_REVISION&#39;,&#39;PRESELECCIONADA&#39;,&lt;div&gt;&#39;ACEPTADA&#39;,&#39;RECHAZADA&#39;,&#39;RETIRADA&#39;,&#39;SUSPENDIDA&#39;))&lt;br&gt;UQ/CK: CHECK(estado_inscripcion NOT IN (&#39;RECHAZADA&#39;,&#39;RETIRADA&#39;,&#39;SUSPENDIDA&#39;) OR motivo_estado IS NOT NULL)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Historial_Estado" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Historial_Estado" vertex="1">
+          <mxGeometry height="195" width="340" x="2166" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Historial_Estado" parent="ent_Historial_Estado" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_historial_estado : INT(11)&lt;br&gt;FK id_inscripcion : INT(11)&lt;br&gt;FK id_usuario : INT(11) NULL&lt;br&gt;tipo_actor : VARCHAR(20)&lt;br&gt;estado_anterior : VARCHAR(20)&lt;br&gt;estado_nuevo : VARCHAR(20)&lt;br&gt;fecha_cambio : DATETIME&lt;br&gt;motivo : TEXT NULL&lt;br&gt;observaciones_internas : TEXT NULL" vertex="1">
+          <mxGeometry height="155" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Estudiante_Institucion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Estudiante_Institucion" vertex="1">
+          <mxGeometry height="195" width="340" x="2586" y="1514" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Estudiante_Institucion" parent="ent_Estudiante_Institucion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_estudiante_institucion : INT(11)&lt;br&gt;FK id_estudiante : INT(11)&lt;br&gt;FK id_institucion : INT(11)&lt;br&gt;FK id_inscripcion : INT(11) NULL&lt;br&gt;estado_estudiante : VARCHAR(20)&lt;br&gt;fecha_inicio : DATE&lt;br&gt;fecha_fin : DATE NULL&lt;br&gt;motivo : TEXT NULL&lt;br&gt;FK id_usuario_gestor : INT(11) NULL&lt;br&gt;UQ/CK: UNIQUE(id_estudiante, id_institucion, fecha_inicio)&lt;br&gt;UQ/CK: CHECK(estado_estudiante IN (&#39;ACEPTADO&#39;,&#39;MATRICULADO&#39;,&#39;INACTIVO&#39;,&#39;RETIRADO&#39;,&#39;TRASLADADO&#39;))" vertex="1">
+          <mxGeometry height="155" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Traslado" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Traslado" vertex="1">
+          <mxGeometry height="165" width="340" x="486" y="1894" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Traslado" parent="ent_Traslado" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_traslado : INT(11)&lt;br&gt;FK id_estudiante : INT(11)&lt;br&gt;FK id_institucion_origen : INT(11)&lt;br&gt;FK id_institucion_destino : INT(11)&lt;br&gt;fecha_traslado : DATE&lt;br&gt;motivo : TEXT&lt;br&gt;FK id_usuario_gestor : INT(11)" vertex="1">
+          <mxGeometry height="125" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Documento" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Documento" vertex="1">
+          <mxGeometry height="346" width="244" x="950" y="1894" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Documento" parent="ent_Documento" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_documento : INT(11)&lt;br&gt;FK id_usuario_carga : INT(11)&lt;br&gt;tipo_documento : VARCHAR(30)&lt;br&gt;origen_carga : VARCHAR(20)&lt;br&gt;nombre_original : VARCHAR(150)&lt;br&gt;nombre_almacenamiento : VARCHAR(150) UQ&lt;br&gt;ruta_url : VARCHAR(255)&lt;br&gt;tipo_mime : VARCHAR(50)&lt;br&gt;peso_bytes : INT(11)&lt;br&gt;hash_doc : VARCHAR(64) UQ&lt;br&gt;fecha_carga : DATETIME&lt;br&gt;confianza_ocr : DECIMAL(5,2) NULL&lt;br&gt;resolucion_dpi : INT(5) NULL&lt;br&gt;resolucion_min_lado : INT(5) NULL&lt;br&gt;estado_validacion : VARCHAR(30)&lt;br&gt;resultado_antimalware : VARCHAR(20)&lt;br&gt;datos_extraidos_ocr : TEXT NULL&lt;br&gt;coincide_con_perfil : BOOLEAN NULL&lt;br&gt;fecha_vencimiento : DATE NULL&lt;br&gt;fecha_validacion : DATETIME NULL&lt;br&gt;FK id_usuario_validador : INT(11) NULL&lt;br&gt;motivo_rechazo : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(nombre_almacenamiento)&lt;br&gt;UQ/CK: UNIQUE(hash_doc)&lt;br&gt;UQ/CK: CHECK(peso_bytes &lt;= 10485760)&lt;br&gt;UQ/CK: CHECK(confianza_ocr BETWEEN 0 AND 100)" vertex="1">
+          <mxGeometry height="300" width="244" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Documento_Usuario" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Documento_Usuario" vertex="1">
+          <mxGeometry height="180" width="340" x="1326" y="1894" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Documento_Usuario" parent="ent_Documento_Usuario" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_documento_usuario : INT(11)&lt;br&gt;FK id_documento : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;fecha_asociacion : DATETIME&lt;br&gt;estado_revision : VARCHAR(20)&lt;br&gt;FK id_usuario_validador : INT(11) NULL&lt;br&gt;fecha_revision : DATETIME NULL&lt;br&gt;motivo_rechazo : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(id_documento, id_usuario)" vertex="1">
+          <mxGeometry height="140" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Documento_Acudiente" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Documento_Acudiente" vertex="1">
+          <mxGeometry height="180" width="340" x="1746" y="1894" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Documento_Acudiente" parent="ent_Documento_Acudiente" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_documento_acudiente : INT(11)&lt;br&gt;FK id_documento : INT(11)&lt;br&gt;FK id_acudiente : INT(11)&lt;br&gt;fecha_asociacion : DATETIME&lt;br&gt;estado_revision : VARCHAR(20)&lt;br&gt;FK id_usuario_validador : INT(11) NULL&lt;br&gt;fecha_revision : DATETIME NULL&lt;br&gt;motivo_rechazo : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(id_documento, id_acudiente)" vertex="1">
+          <mxGeometry height="140" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Documento_Inscripcion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Documento_Inscripcion" vertex="1">
+          <mxGeometry height="180" width="340" x="2166" y="1894" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Documento_Inscripcion" parent="ent_Documento_Inscripcion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_documento_inscripcion : INT(11)&lt;br&gt;FK id_documento : INT(11)&lt;br&gt;FK id_inscripcion : INT(11)&lt;br&gt;fecha_asociacion : DATETIME&lt;br&gt;estado_revision : VARCHAR(20)&lt;br&gt;FK id_usuario_validador : INT(11) NULL&lt;br&gt;fecha_revision : DATETIME NULL&lt;br&gt;motivo_rechazo : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(id_documento, id_inscripcion)" vertex="1">
+          <mxGeometry height="140" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Solicitud_Documento" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Solicitud_Documento" vertex="1">
+          <mxGeometry height="195" width="340" x="2586" y="1894" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Solicitud_Documento" parent="ent_Solicitud_Documento" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_solicitud_documento : INT(11)&lt;br&gt;FK id_inscripcion : INT(11)&lt;br&gt;tipo_documento : VARCHAR(30)&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;fecha_solicitud : DATETIME&lt;br&gt;fecha_recepcion : DATETIME NULL&lt;br&gt;FK id_usuario_gestor : INT(11)&lt;br&gt;FK id_documento : INT(11) NULL&lt;br&gt;observaciones : TEXT NULL&lt;br&gt;UQ/CK: UNIQUE(id_inscripcion, tipo_documento)" vertex="1">
+          <mxGeometry height="155" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Sincronizacion_Offline" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Sincronizacion_Offline" vertex="1">
+          <mxGeometry height="210" width="340" x="486" y="2349" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Sincronizacion_Offline" parent="ent_Sincronizacion_Offline" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_sincronizacion : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;FK id_inscripcion : INT(11) NULL&lt;br&gt;id_dispositivo : VARCHAR(100) NULL&lt;br&gt;estado_sincronizacion : VARCHAR(20)&lt;br&gt;marca_tiempo : DATETIME&lt;br&gt;fecha_confirmacion : DATETIME NULL&lt;br&gt;ultima_conexion : DATETIME NULL&lt;br&gt;detalle : TEXT NULL&lt;br&gt;detalles_conflicto : TEXT NULL" vertex="1">
+          <mxGeometry height="170" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Registro_Auditoria" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Registro_Auditoria" vertex="1">
+          <mxGeometry height="255" width="340" x="906" y="2380" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Registro_Auditoria" parent="ent_Registro_Auditoria" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_registro_auditoria : INT(11)&lt;br&gt;FK id_usuario : INT(11) NULL&lt;br&gt;tipo_actor : VARCHAR(20)&lt;br&gt;FK id_institucion : INT(11) NULL&lt;br&gt;entidad_afectada : VARCHAR(50)&lt;br&gt;id_afectado : VARCHAR(30)&lt;br&gt;accion_ejecutada : VARCHAR(30)&lt;br&gt;valores_previos : TEXT NULL&lt;br&gt;valores_nuevos : TEXT NULL&lt;br&gt;detalle_cambio : TEXT NULL&lt;br&gt;fecha_hora : DATETIME&lt;br&gt;ip : VARCHAR(45) NULL&lt;br&gt;dispositivo : VARCHAR(255) NULL" vertex="1">
+          <mxGeometry height="215" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Reporte_SIMAT" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Reporte_SIMAT" vertex="1">
+          <mxGeometry height="225" width="340" x="1326" y="2364" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Reporte_SIMAT" parent="ent_Reporte_SIMAT" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_reporte_simat : INT(11)&lt;br&gt;FK id_institucion : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;tipo_reporte : VARCHAR(30)&lt;br&gt;nombre_archivo : VARCHAR(150) NULL&lt;br&gt;cantidad_registros : INT(11)&lt;br&gt;resultado_validacion : VARCHAR(20)&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;fecha_generacion : DATETIME&lt;br&gt;mensaje_error : TEXT NULL&lt;br&gt;detalle : TEXT NULL" vertex="1">
+          <mxGeometry height="185" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Mapeo_SIMAT" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Mapeo_SIMAT" vertex="1">
+          <mxGeometry height="195" width="260" x="1786" y="2364" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Mapeo_SIMAT" parent="ent_Mapeo_SIMAT" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_mapeo : INT(11)&lt;br&gt;version : VARCHAR(20) UQ&lt;br&gt;descripcion : VARCHAR(200) NULL&lt;br&gt;mapeo_json : TEXT&lt;br&gt;fecha_vigencia_desde : DATE&lt;br&gt;fecha_vigencia_hasta : DATE NULL&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;FK id_usuario_crea : INT(11)&lt;br&gt;fecha_creacion : DATETIME&lt;br&gt;UQ/CK: UNIQUE(version)" vertex="1">
+          <mxGeometry height="135" width="260" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Integracion_ERP" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Integracion_ERP" vertex="1">
+          <mxGeometry height="165" width="340" x="2166" y="2364" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Integracion_ERP" parent="ent_Integracion_ERP" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_integracion_erp : INT(11)&lt;br&gt;FK id_institucion : INT(11) UQ&lt;br&gt;url_api : VARCHAR(255)&lt;br&gt;token_hash : VARCHAR(255)&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;fecha_configuracion : DATETIME&lt;br&gt;FK id_usuario_configura : INT(11)&lt;br&gt;UQ/CK: UNIQUE(id_institucion)" vertex="1">
+          <mxGeometry height="125" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Notificacion" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Notificacion" vertex="1">
+          <mxGeometry height="240" width="340" x="2586" y="2364" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Notificacion" parent="ent_Notificacion" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_notificacion : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;FK id_acudiente : INT(11) NULL&lt;br&gt;destinatario_correo : VARCHAR(150)&lt;br&gt;tipo : VARCHAR(30)&lt;br&gt;asunto : VARCHAR(150)&lt;br&gt;contenido : TEXT&lt;br&gt;referencia : VARCHAR(50) NULL&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;fecha_creacion : DATETIME&lt;br&gt;fecha_envio : DATETIME NULL&lt;br&gt;mensaje_error : TEXT NULL" vertex="1">
+          <mxGeometry height="200" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Solicitud_Titular" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Solicitud_Titular" vertex="1">
+          <mxGeometry height="255" width="340" x="486" y="2699" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Solicitud_Titular" parent="ent_Solicitud_Titular" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_solicitud : INT(11)&lt;br&gt;FK id_usuario : INT(11)&lt;br&gt;FK id_acudiente : INT(11) NULL&lt;br&gt;presentado_por : VARCHAR(20)&lt;br&gt;tipo_solicitud : VARCHAR(30)&lt;br&gt;descripcion : TEXT&lt;br&gt;numero_seguimiento : VARCHAR(30) UQ&lt;br&gt;fecha_solicitud : DATETIME&lt;br&gt;fecha_limite : DATETIME&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;respuesta : TEXT NULL&lt;br&gt;fecha_respuesta : DATETIME NULL&lt;br&gt;FK id_usuario_responsable : INT(11) NULL&lt;br&gt;UQ/CK: UNIQUE(numero_seguimiento)" vertex="1">
+          <mxGeometry height="215" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_Incidente_Seguridad" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;rounded=1;fontSize=12;html=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#1F3B57;" value="Incidente_Seguridad" vertex="1">
+          <mxGeometry height="165" width="340" x="906" y="2699" as="geometry" />
+        </mxCell>
+        <mxCell id="fields_Incidente_Seguridad" parent="ent_Incidente_Seguridad" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;fontSize=9;" value="PK id_incidente : INT(11)&lt;br&gt;fecha_deteccion : DATETIME&lt;br&gt;alcance : TEXT&lt;br&gt;acciones_tomadas : TEXT&lt;br&gt;fecha_limite_sic : DATETIME&lt;br&gt;estado : VARCHAR(20)&lt;br&gt;FK id_usuario_admin : INT(11) NULL" vertex="1">
+          <mxGeometry height="125" width="340" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1_Rol_Permiso_id_rol" edge="1" parent="1" source="ent_Rol_Permiso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Rol" value="id_rol">
+          <mxGeometry relative="1" x="0.0983" as="geometry">
+            <Array as="points">
+              <mxPoint x="1496" y="517" />
+              <mxPoint x="741" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2_Rol_Permiso_id_permiso" edge="1" parent="1" source="ent_Rol_Permiso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;jumpStyle=arc;jumpSize=15;" target="ent_Permiso" value="id_permiso">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3_Usuario_id_rol" edge="1" parent="1" source="fields_Usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0;exitY=0.5;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Rol" value="id_rol">
+          <mxGeometry relative="1" x="0.0281" as="geometry">
+            <Array as="points">
+              <mxPoint x="656" y="554" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4_Estudiante_id_usuario" edge="1" parent="1" source="ent_Estudiante" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.25;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5_Gestor_Academico_id_usuario" edge="1" parent="1" source="ent_Gestor_Academico" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.0693" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2756" y="340" />
+              <mxPoint x="2001" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6_Gestor_Academico_id_institucion" edge="1" parent="1" source="ent_Gestor_Academico" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;jumpStyle=arc;jumpSize=15;" target="ent_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="0.2853" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_7_Administrador_Sistema_id_usuario" edge="1" parent="1" source="ent_Administrador_Sistema" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="-0.0004" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8_Autorizacion_Tratamiento_id_usuario" edge="1" parent="1" source="ent_Autorizacion_Tratamiento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=-0.003;entryY=0.828;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.2094" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9_Autorizacion_Tratamiento_id_acudiente" edge="1" parent="1" source="fields_Autorizacion_Tratamiento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Acudiente" value="id_acudiente">
+          <mxGeometry relative="1" x="-0.2222" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="866" y="1009" />
+              <mxPoint x="866" y="1559" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_10_Autorizacion_Sensible_id_usuario" edge="1" parent="1" source="ent_Autorizacion_Sensible" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=-0.003;entryY=0.905;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="-0.3998" as="geometry">
+            <mxPoint x="1736" y="694" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_11_OTP_id_usuario" edge="1" parent="1" source="ent_OTP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1895" y="860" />
+              <mxPoint x="1916" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_12_Sesion_Usuario_id_usuario" edge="1" parent="1" source="ent_Sesion_Usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.4909" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2251" y="600" />
+              <mxPoint x="2110" y="600" />
+              <mxPoint x="2110" y="554" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_13_Institucion_id_usuario_verificador" edge="1" parent="1" source="ent_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.25;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" value="id_usuario_verificador">
+          <mxGeometry relative="1" x="0.0087" as="geometry">
+            <Array as="points">
+              <mxPoint x="2671" y="800" />
+              <mxPoint x="2050" y="800" />
+            </Array>
+            <mxPoint x="2670.9999999999995" y="878" as="sourcePoint" />
+            <mxPoint x="2050" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_14_Sede_id_institucion" edge="1" parent="1" source="ent_Sede" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.855;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="0.0241" as="geometry">
+            <Array as="points">
+              <mxPoint x="656" y="1163.4" />
+            </Array>
+            <mxPoint x="2556" y="1164" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_15_Documentacion_Institucion_id_institucion" edge="1" parent="1" source="ent_Documentacion_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.75;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="-0.471" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1161" y="1114" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_16_Documentacion_Institucion_id_documento" edge="1" parent="1" source="fields_Documentacion_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Documento" value="id_documento">
+          <mxGeometry relative="1" x="-0.5505" as="geometry">
+            <Array as="points">
+              <mxPoint x="991" y="1484" />
+              <mxPoint x="430" y="1484" />
+              <mxPoint x="430" y="2084" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_17_Documentacion_Institucion_id_usuario_validador" edge="1" parent="1" source="ent_Documentacion_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0;entryY=0.603;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario_validador">
+          <mxGeometry relative="1" x="-0.0014" as="geometry">
+            <Array as="points">
+              <mxPoint x="1290" y="1336.5" />
+              <mxPoint x="1290" y="582.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_18_Programa_id_institucion" edge="1" parent="1" source="ent_Programa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.786;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="0.0615" as="geometry">
+            <Array as="points">
+              <mxPoint x="1496" y="1144.1" />
+            </Array>
+            <mxPoint x="2576" y="1144" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_19_Programa_Periodo_id_programa" edge="1" parent="1" source="ent_Programa_Periodo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Programa" value="id_programa">
+          <mxGeometry relative="1" x="-0.4741" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1831" y="1220" />
+              <mxPoint x="1581" y="1220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_20_Programa_Periodo_id_sede" edge="1" parent="1" source="ent_Programa_Periodo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Sede" value="id_sede">
+          <mxGeometry relative="1" x="-0.0033" as="geometry">
+            <Array as="points">
+              <mxPoint x="1831" y="1464" />
+              <mxPoint x="656" y="1464" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_21_Periodo_Inscripcion_id_programa_periodo" edge="1" parent="1" source="ent_Periodo_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Programa_Periodo" value="id_programa_periodo">
+          <mxGeometry relative="1" x="-0.5122" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2251" y="1200" />
+              <mxPoint x="2001" y="1200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_22_Detalle_Cupo_id_programa_periodo" edge="1" parent="1" source="fields_Detalle_Cupo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Programa_Periodo" value="id_programa_periodo">
+          <mxGeometry relative="1" x="0.0405" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2671" y="1430" />
+              <mxPoint x="2100" y="1430" />
+              <mxPoint x="2100" y="1374" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_23_Oferta_Documento_Requerido_id_programa_periodo" edge="1" parent="1" source="ent_Oferta_Documento_Requerido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.001;entryY=0.896;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Programa_Periodo" value="id_programa_periodo">
+          <mxGeometry relative="1" x="0.2431" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="741" y="1500" />
+              <mxPoint x="1590" y="1500" />
+              <mxPoint x="1590" y="1404.4" />
+            </Array>
+            <mxPoint x="1780" y="1420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_24_Relacion_Acudiente_id_estudiante" edge="1" parent="1" source="ent_Relacion_Acudiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.25;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Estudiante" value="id_estudiante">
+          <mxGeometry relative="1" x="0.5944" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1690" y="1570.3" />
+              <mxPoint x="1690" y="730" />
+              <mxPoint x="2336" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_25_Relacion_Acudiente_id_acudiente" edge="1" parent="1" source="fields_Relacion_Acudiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0;exitY=0.75;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Acudiente" value="id_acudiente">
+          <mxGeometry relative="1" x="0.2765" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1220" y="1692.8" />
+              <mxPoint x="1220" y="1604" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_26_Relacion_Acudiente_id_documento_acreditacion" edge="1" parent="1" source="ent_Relacion_Acudiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Documento" value="id_documento_acreditacion">
+          <mxGeometry relative="1" x="-0.2463" as="geometry">
+            <Array as="points">
+              <mxPoint x="1396" y="1840" />
+              <mxPoint x="1076" y="1840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_27_Inscripcion_id_estudiante" edge="1" parent="1" source="ent_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Estudiante" value="id_estudiante">
+          <mxGeometry relative="1" x="0.713" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2150" y="1589" />
+              <mxPoint x="2150" y="1470" />
+              <mxPoint x="2520" y="1470" />
+              <mxPoint x="2520" y="730" />
+              <mxPoint x="2421" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_28_Inscripcion_id_programa_periodo" edge="1" parent="1" source="ent_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;jumpStyle=arc;jumpSize=15;" target="ent_Programa_Periodo" value="id_programa_periodo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_29_Inscripcion_id_detalle_cupo" edge="1" parent="1" source="fields_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Detalle_Cupo" value="id_detalle_cupo">
+          <mxGeometry relative="1" x="-0.3079" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2110" y="1684" />
+              <mxPoint x="2110" y="1730" />
+              <mxPoint x="2570" y="1730" />
+              <mxPoint x="2570" y="1480" />
+              <mxPoint x="2841" y="1480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_30_Inscripcion_id_usuario_actualiza" edge="1" parent="1" source="ent_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario_actualiza">
+          <mxGeometry relative="1" x="0.5217" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2001" y="1450" />
+              <mxPoint x="2150" y="1450" />
+              <mxPoint x="2150" y="764" />
+              <mxPoint x="2001" y="764" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_31_Historial_Estado_id_inscripcion" edge="1" parent="1" source="fields_Historial_Estado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Inscripcion" value="id_inscripcion">
+          <mxGeometry relative="1" x="-0.602" y="-1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2251" y="1840" />
+              <mxPoint x="2001" y="1840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_32_Historial_Estado_id_usuario" edge="1" parent="1" source="ent_Historial_Estado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" value="id_usuario">
+          <mxGeometry relative="1" x="0.3894" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2336" y="1490" />
+              <mxPoint x="2110" y="1490" />
+              <mxPoint x="2110" y="1040" />
+              <mxPoint x="2060" y="1040" />
+              <mxPoint x="2060" y="870" />
+              <mxPoint x="1980" y="870" />
+            </Array>
+            <mxPoint x="2336" y="1508" as="sourcePoint" />
+            <mxPoint x="1980" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_33_Estudiante_Institucion_id_estudiante" edge="1" parent="1" source="ent_Estudiante_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Estudiante" value="id_estudiante">
+          <mxGeometry relative="1" x="0.5234" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2671" y="1450" />
+              <mxPoint x="2560" y="1450" />
+              <mxPoint x="2560" y="820" />
+              <mxPoint x="2620" y="820" />
+              <mxPoint x="2620" y="580" />
+              <mxPoint x="2570" y="580" />
+              <mxPoint x="2570" y="519" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_34_Estudiante_Institucion_id_institucion" edge="1" parent="1" source="fields_Estudiante_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="-0.8074" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2841" y="1767.7" />
+              <mxPoint x="3131.3" y="1767.7" />
+              <mxPoint x="3131.3" y="1064" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_35_Estudiante_Institucion_id_inscripcion" edge="1" parent="1" source="ent_Estudiante_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Inscripcion" value="id_inscripcion">
+          <mxGeometry relative="1" x="-0.1191" as="geometry">
+            <Array as="points">
+              <mxPoint x="2671" y="1770" />
+              <mxPoint x="2110" y="1770" />
+              <mxPoint x="2110" y="1739" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_36_Estudiante_Institucion_id_usuario_gestor" edge="1" parent="1" source="fields_Estudiante_Institucion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1.003;entryY=0.808;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario_gestor">
+          <mxGeometry relative="1" x="0.4368" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="3080" y="1631.5" />
+              <mxPoint x="3080" y="640.2" />
+            </Array>
+            <mxPoint x="2100" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_37_Traslado_id_estudiante" edge="1" parent="1" source="ent_Traslado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Estudiante" value="id_estudiante">
+          <mxGeometry relative="1" x="-0.0394" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="656" y="1860" />
+              <mxPoint x="2540" y="1860" />
+              <mxPoint x="2540" y="464" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_38_Traslado_id_institucion_origen" edge="1" parent="1" source="ent_Traslado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Institucion" value="id_institucion_origen">
+          <mxGeometry relative="1" x="-0.1359" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="741" y="2300" />
+              <mxPoint x="2980" y="2300" />
+              <mxPoint x="2980" y="1224" />
+              <mxPoint x="2841" y="1224" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_39_Traslado_id_institucion_destino" edge="1" parent="1" source="ent_Traslado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.75;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Institucion" value="id_institucion_destino">
+          <mxGeometry relative="1" x="-0.106" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="656" y="2320" />
+              <mxPoint x="3110" y="2320" />
+              <mxPoint x="3110" y="1134" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_40_Traslado_id_usuario_gestor" edge="1" parent="1" source="ent_Traslado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;jumpStyle=arc;jumpSize=15;" value="id_usuario_gestor">
+          <mxGeometry relative="1" x="0.2683" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="350" y="1976.5" />
+              <mxPoint x="350" y="820" />
+              <mxPoint x="1810" y="820" />
+            </Array>
+            <mxPoint x="1810" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_41_Documento_id_usuario_carga" edge="1" parent="1" source="ent_Documento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.445;entryY=-0.003;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario_carga">
+          <mxGeometry relative="1" x="0.5905" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1011" y="2260" />
+              <mxPoint x="220" y="2260" />
+              <mxPoint x="220" y="257.3" />
+              <mxPoint x="1897.3" y="257.3" />
+            </Array>
+            <mxPoint x="1062.0000000000005" y="2210" as="sourcePoint" />
+            <mxPoint x="1896.96" y="372.37" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_42_Documento_id_usuario_validador" edge="1" parent="1" source="fields_Documento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=-0.003;entryY=0.984;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario_validador">
+          <mxGeometry relative="1" x="0.42" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="2159" />
+              <mxPoint x="270" y="790" />
+              <mxPoint x="1650" y="790" />
+              <mxPoint x="1650" y="690" />
+              <mxPoint x="1720" y="690" />
+            </Array>
+            <mxPoint x="1720" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_43_Documento_Usuario_id_documento" edge="1" parent="1" source="ent_Documento_Usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Documento" value="id_documento">
+          <mxGeometry relative="1" x="-0.0549" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1260" y="1984" />
+              <mxPoint x="1260" y="1934" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_44_Documento_Usuario_id_usuario" edge="1" parent="1" source="ent_Documento_Usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.7125" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1581" y="1790" />
+              <mxPoint x="1730" y="1790" />
+              <mxPoint x="1730" y="860" />
+              <mxPoint x="1831" y="860" />
+            </Array>
+            <mxPoint x="1860" y="860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_45_Documento_Usuario_id_usuario_validador" edge="1" parent="1" source="ent_Documento_Usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" value="id_usuario_validador">
+          <mxGeometry relative="1" x="0.3698" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1496" y="1760" />
+              <mxPoint x="1310" y="1760" />
+              <mxPoint x="1310" y="844" />
+              <mxPoint x="1870" y="844" />
+            </Array>
+            <mxPoint x="1580.9999999999998" y="1887.9999999999998" as="sourcePoint" />
+            <mxPoint x="1870" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_46_Documento_Acudiente_id_documento" edge="1" parent="1" source="ent_Documento_Acudiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Documento" value="id_documento">
+          <mxGeometry relative="1" x="0.3141" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1680" y="2029" />
+              <mxPoint x="1680" y="1870" />
+              <mxPoint x="1133" y="1870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_47_Documento_Acudiente_id_acudiente" edge="1" parent="1" source="fields_Documento_Acudiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=0;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Acudiente" value="id_acudiente">
+          <mxGeometry relative="1" x="0.3107" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1730" y="1934" />
+              <mxPoint x="1730" y="1840" />
+              <mxPoint x="1680" y="1840" />
+              <mxPoint x="1680" y="1810" />
+              <mxPoint x="1101" y="1810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_48_Documento_Acudiente_id_usuario_validador" edge="1" parent="1" source="fields_Documento_Acudiente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.392;entryY=-0.003;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario_validador">
+          <mxGeometry relative="1" x="0.8556" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1916" y="2280.6" />
+              <mxPoint x="250" y="2280.6" />
+              <mxPoint x="250" y="290" />
+              <mxPoint x="1879.3" y="290" />
+            </Array>
+            <mxPoint x="1880" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_49_Documento_Inscripcion_id_documento" edge="1" parent="1" source="fields_Documento_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1.002;entryY=0.555;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="fields_Documento" value="id_documento">
+          <mxGeometry relative="1" x="-0.5798" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2336" y="2140" />
+              <mxPoint x="1290" y="2140" />
+              <mxPoint x="1290" y="2100.5" />
+            </Array>
+            <mxPoint x="1260" y="2130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_50_Documento_Inscripcion_id_inscripcion" edge="1" parent="1" source="ent_Documento_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Inscripcion" value="id_inscripcion">
+          <mxGeometry relative="1" x="-0.66" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2251" y="1880" />
+              <mxPoint x="1831" y="1880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_51_Documento_Inscripcion_id_usuario_validador" edge="1" parent="1" source="ent_Documento_Inscripcion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=0;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" value="id_usuario_validador">
+          <mxGeometry relative="1" x="-0.9319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2336" y="1810" />
+              <mxPoint x="2130" y="1810" />
+              <mxPoint x="2130" y="840" />
+              <mxPoint x="1940" y="840" />
+            </Array>
+            <mxPoint x="2190" y="1984" as="sourcePoint" />
+            <mxPoint x="1940" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_52_Solicitud_Documento_id_inscripcion" edge="1" parent="1" source="ent_Solicitud_Documento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Inscripcion" value="id_inscripcion">
+          <mxGeometry relative="1" x="-0.1249" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2540" y="1991.5" />
+              <mxPoint x="2540" y="2110" />
+              <mxPoint x="2110" y="2110" />
+              <mxPoint x="2110" y="1850" />
+              <mxPoint x="1916" y="1850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_53_Solicitud_Documento_id_usuario_gestor" edge="1" parent="1" source="fields_Solicitud_Documento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" value="id_usuario_gestor">
+          <mxGeometry relative="1" x="0.1412" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2960" y="2011.5" />
+              <mxPoint x="2960" y="780" />
+              <mxPoint x="1960" y="780" />
+            </Array>
+            <mxPoint x="2586" y="1986.5" as="sourcePoint" />
+            <mxPoint x="1960" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_54_Solicitud_Documento_id_documento" edge="1" parent="1" source="ent_Solicitud_Documento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Documento" value="id_documento">
+          <mxGeometry relative="1" x="-0.2326" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2671" y="2170" />
+              <mxPoint x="1194" y="2170" />
+            </Array>
+            <mxPoint x="1310" y="2150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_55_Sincronizacion_Offline_id_usuario" edge="1" parent="1" source="ent_Sincronizacion_Offline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="2469" />
+              <mxPoint x="370" y="710" />
+              <mxPoint x="1610" y="710" />
+              <mxPoint x="1610" y="539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_56_Sincronizacion_Offline_id_inscripcion" edge="1" parent="1" source="ent_Sincronizacion_Offline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Inscripcion" value="id_inscripcion">
+          <mxGeometry relative="1" x="-0.0512" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="850" y="2401.5" />
+              <mxPoint x="850" y="1780" />
+              <mxPoint x="1690" y="1780" />
+              <mxPoint x="1690" y="1749" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_57_Registro_Auditoria_id_usuario" edge="1" parent="1" source="fields_Registro_Auditoria" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.6321" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="330" y="2581.3" />
+              <mxPoint x="330" y="340" />
+              <mxPoint x="1700" y="340" />
+              <mxPoint x="1700" y="484" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_58_Registro_Auditoria_id_institucion" edge="1" parent="1" source="fields_Registro_Auditoria" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="-0.2455" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1300" y="2581.3" />
+              <mxPoint x="1300" y="2740" />
+              <mxPoint x="3150" y="2740" />
+              <mxPoint x="3150" y="860" />
+              <mxPoint x="2841" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_59_Reporte_SIMAT_id_institucion" edge="1" parent="1" source="ent_Reporte_SIMAT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="-0.4008" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1496" y="2831.5" />
+              <mxPoint x="3347.6" y="2831.5" />
+              <mxPoint x="3347.6" y="1044" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_60_Reporte_SIMAT_id_usuario" edge="1" parent="1" source="fields_Reporte_SIMAT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.63;entryY=0.001;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.7783" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1581" y="3060" />
+              <mxPoint x="3240" y="3060" />
+              <mxPoint x="3240" y="300" />
+              <mxPoint x="1960" y="300" />
+            </Array>
+            <mxPoint x="1959.52" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_61_Mapeo_SIMAT_id_usuario_crea" edge="1" parent="1" source="ent_Mapeo_SIMAT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.511;entryY=-0.003;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario_crea">
+          <mxGeometry relative="1" x="0.6547" as="geometry">
+            <Array as="points">
+              <mxPoint x="1916" y="2630" />
+              <mxPoint x="3310" y="2630" />
+              <mxPoint x="3310" y="270" />
+              <mxPoint x="1919.7" y="270" />
+            </Array>
+            <mxPoint x="1920" y="373.67" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_62_Integracion_ERP_id_institucion" edge="1" parent="1" source="fields_Integracion_ERP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Institucion" value="id_institucion">
+          <mxGeometry relative="1" x="-0.612" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2336" y="2684" />
+              <mxPoint x="3046" y="2684" />
+              <mxPoint x="3046" y="994" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_63_Integracion_ERP_id_usuario_configura" edge="1" parent="1" source="ent_Integracion_ERP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario_configura">
+          <mxGeometry relative="1" x="0.6695" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2251" y="3020" />
+              <mxPoint x="290" y="3020" />
+              <mxPoint x="290" y="320" />
+              <mxPoint x="1831" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_64_Notificacion_id_usuario" edge="1" parent="1" source="fields_Notificacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="0.5056" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="3190" y="2504" />
+              <mxPoint x="3190" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_65_Notificacion_id_acudiente" edge="1" parent="1" source="ent_Notificacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.25;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Acudiente" value="id_acudiente">
+          <mxGeometry relative="1" x="-0.3713" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2756" y="2660" />
+              <mxPoint x="870" y="2660" />
+              <mxPoint x="870" y="1740" />
+              <mxPoint x="970" y="1740" />
+            </Array>
+            <mxPoint x="1076" y="1790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_66_Solicitud_Titular_id_usuario" edge="1" parent="1" source="fields_Solicitud_Titular" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Usuario" value="id_usuario">
+          <mxGeometry relative="1" x="-0.3038" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="3270" y="2900.3" />
+              <mxPoint x="3270" y="580" />
+              <mxPoint x="2140" y="580" />
+              <mxPoint x="2140" y="484" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_67_Solicitud_Titular_id_acudiente" edge="1" parent="1" source="ent_Solicitud_Titular" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=0.5;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=15;" target="fields_Acudiente" value="id_acudiente">
+          <mxGeometry relative="1" x="0.4969" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="400" y="2826.5" />
+              <mxPoint x="400" y="1804" />
+              <mxPoint x="1036" y="1804" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_68_Solicitud_Titular_id_usuario_responsable" edge="1" parent="1" source="ent_Solicitud_Titular" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" target="ent_Usuario" value="id_usuario_responsable">
+          <mxGeometry relative="1" x="-0.3195" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="656" y="2980" />
+              <mxPoint x="3000" y="2980" />
+              <mxPoint x="3000" y="621.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_69_Incidente_Seguridad_id_usuario_admin" edge="1" parent="1" source="ent_Incidente_Seguridad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeWidth=1.2;strokeColor=#666666;exitX=1;exitY=0.5;exitDx=0;exitDy=0;jumpStyle=arc;jumpSize=15;" value="id_usuario_admin">
+          <mxGeometry relative="1" x="-0.8803" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1710" y="2781.5" />
+              <mxPoint x="1710" y="758" />
+              <mxPoint x="1770" y="758" />
+            </Array>
+            <mxPoint x="1246" y="2775.5" as="sourcePoint" />
+            <mxPoint x="1770" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
