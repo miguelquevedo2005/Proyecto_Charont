@@ -1,0 +1,1656 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARONT Vrs 5.1 — Prototipo de alta fidelidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#B91C1C; --red-soft:#FEE2E2; --blue:#172554; --green:#15803D;
+  --bg:#F8FAFC; --white:#FFFFFF; --text:#334155; --muted:#64748B; --border:#E2E8F0;
+  --shadow:0 8px 24px rgba(23,37,84,.08); --radius:14px; --radius-sm:10px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:var(--font);background:var(--bg);color:var(--text)}
+body{font-size:16px;line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(185,28,28,.45);outline-offset:2px}
+.container{width:min(1200px,calc(100% - 48px));margin:0 auto}
+
+/* ---------- cabecera pública ---------- */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.topbar .inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--blue);font-size:1.3rem;letter-spacing:.2px;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--red),#991B1B);display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;box-shadow:0 6px 16px rgba(185,28,28,.3)}
+.nav{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:.93rem;flex-wrap:wrap}
+.nav a{color:#334155;padding:8px 12px;border-radius:8px}
+.nav a:hover{background:#F1F5F9;text-decoration:none}
+.nav a.active{color:var(--red);background:var(--red-soft)}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid transparent;font:inherit;font-weight:700;font-size:.93rem;cursor:pointer;text-decoration:none;transition:background .18s,transform .18s,box-shadow .18s;text-align:center}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 18px rgba(185,28,28,.22)}
+.btn-primary:hover{background:#991B1B}
+.btn-secondary{background:#fff;color:var(--blue);border-color:#CBD5E1}
+.btn-secondary:hover{background:#F8FAFC}
+.btn-ghost{background:transparent;color:var(--blue)}
+.btn-ghost:hover{background:#F1F5F9}
+.btn-sm{padding:8px 12px;font-size:.82rem}
+.btn:disabled,.btn.is-disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled:hover,.btn.is-disabled:hover{transform:none}
+
+/* ---------- etiquetas y estados ---------- */
+.badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+.badge-red{background:var(--red-soft);color:var(--red)}
+.badge-blue{background:#DBEAFE;color:#1E3A8A}
+.badge-green{background:#DCFCE7;color:var(--green)}
+.badge-gray{background:#E2E8F0;color:#475569}
+.status{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.s-green{background:#DCFCE7;color:#166534}
+.s-red{background:#FEE2E2;color:#991B1B}
+.s-blue{background:#DBEAFE;color:#1E40AF}
+.s-gray{background:#E2E8F0;color:#475569}
+.s-amber{background:#FEF3C7;color:#92400E}
+
+/* ---------- secciones públicas ---------- */
+.hero{padding:64px 0 48px;background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{color:var(--red);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+h1,h2,h3,h4{color:var(--blue);margin:0 0 12px;line-height:1.22}
+h1{font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,2.6vw,2rem)}
+h3{font-size:1.15rem}
+h4{font-size:1rem;margin-bottom:6px}
+p{line-height:1.7;margin:0 0 12px}
+.lead{font-size:1.06rem;color:#475569;max-width:700px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:26px}
+.section{padding:48px 0}
+.section-title{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.icon.red{background:var(--red-soft);color:var(--red)}
+.icon.blue{background:#DBEAFE;color:var(--blue)}
+.icon.green{background:#DCFCE7;color:var(--green)}
+.muted{color:var(--muted)}
+.small{font-size:.87rem}
+.footer{padding:30px 0;background:#0F172A;color:#CBD5E1;margin-top:40px}
+.footer a{color:#E2E8F0}
+.footer .inner{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.accessibility-fab{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;box-shadow:0 10px 24px rgba(23,37,84,.35);z-index:50;text-decoration:none}
+.accessibility-fab:hover{background:#1E3A8A;text-decoration:none}
+
+/* ---------- formularios ---------- */
+.form-shell{max-width:980px;margin:40px auto;padding:0 20px}
+.form-shell.narrow{max-width:640px}
+.form-card{padding:32px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form-group.full{grid-column:1/-1}
+label{font-weight:600;font-size:.9rem;color:var(--blue)}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:.95rem;color:var(--text);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(185,28,28,.18);border-color:var(--red)}
+input[readonly],textarea[readonly]{background:#F1F5F9;color:#475569}
+input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#DC2626;background:#FEF2F2}
+.helper{font-size:.82rem;color:var(--muted)}
+.field-error{font-size:.8rem;color:#B91C1C;font-weight:600;min-height:0}
+.field-error:empty{display:none}
+.alert{padding:13px 15px;border-radius:10px;font-size:.9rem;border:1px solid;margin-bottom:14px}
+.alert-error{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+.alert-info{background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF}
+.alert-success{background:#ECFDF5;border-color:#BBF7D0;color:#166534}
+.divider{height:1px;background:var(--border);margin:20px 0}
+.otp-row{display:flex;gap:10px;flex-wrap:wrap}
+.otp{width:52px;height:56px;text-align:center;font-size:1.4rem;font-weight:700}
+
+/* ---------- layout de aplicación ---------- */
+.app{background:var(--bg)}
+.app-top{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+.app-top-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px;flex-wrap:wrap}
+.app-top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.role-pill{background:var(--red-soft);color:var(--red);padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800}
+.app-layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.sidebar{background:#fff;border-right:1px solid var(--border);padding:22px 14px}
+.sidebar-inner{position:sticky;top:86px}
+.sidebar-title{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;padding:0 10px;margin-bottom:8px}
+.side-link{display:block;padding:10px 12px;border-radius:10px;color:#334155;font-weight:600;margin-bottom:3px;font-size:.92rem}
+.side-link:hover{background:#F8FAFC;text-decoration:none}
+.side-link.active{background:var(--red-soft);color:var(--red)}
+.sidebar-note{margin-top:18px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#F8FAFC}
+.main{padding:26px 28px 44px;min-width:0}
+
+/* ---------- tablero ---------- */
+.page-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:4px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.kpi .label{font-size:.8rem;color:var(--muted);font-weight:700}
+.kpi .value{font-size:1.9rem;color:var(--blue);font-weight:800;margin:6px 0;line-height:1.1}
+.kpi .meta{font-size:.79rem;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.panel-h{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.panel-b{padding:20px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:12px 10px;border-bottom:1px solid #E2E8F0;text-align:left;font-size:.88rem;vertical-align:top}
+.table th{color:var(--blue);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;background:#F8FAFC}
+.table tr:last-child td{border-bottom:none}
+.table-wrap{overflow-x:auto}
+.mini-stat{padding:14px;border:1px solid var(--border);border-radius:12px;background:#F8FAFC}
+.mini-k{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:uppercase}
+.mini-v{font-size:1.5rem;color:var(--blue);font-weight:800;margin:4px 0}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{min-width:240px;flex:1}
+.list-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.offer{border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.offer h3{margin:4px 0}
+.offer .meta{font-size:.84rem;color:var(--muted)}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 24px}
+.step{padding:10px;border-radius:10px;border:1px solid var(--border);background:#F8FAFC;font-size:.78rem;font-weight:700;color:#475569;text-align:center}
+.step.active{background:var(--red-soft);color:var(--red);border-color:#FECACA}
+.step.done{background:#ECFDF5;color:#166534;border-color:#BBF7D0}
+.split{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+.detail-box{padding:14px;border:1px solid var(--border);border-radius:12px;background:#F8FAFC}
+.timeline{display:flex;flex-direction:column;gap:10px}
+.t-item{padding-left:12px;border-left:3px solid #CBD5E1}
+.t-item strong{color:var(--blue)}
+.notice-offline{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:.88rem;font-weight:600}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* ---------- acordeones ---------- */
+.disclosure{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.disclosure summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:.92rem;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:'+';color:var(--red);font-weight:800;font-size:1.1rem}
+.disclosure[open] summary::after{content:'−'}
+.disclosure[open] summary{margin-bottom:8px}
+.disclosure > div{padding-top:2px}
+
+/* ---------- migas de pan ---------- */
+.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.breadcrumb a{color:var(--muted);text-decoration:underline}
+.breadcrumb a:hover{color:var(--red)}
+
+/* ---------- toast y modal ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120%);background:var(--blue);color:#fff;padding:13px 20px;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 14px 30px rgba(15,23,42,.3);z-index:80;max-width:min(560px,92vw);transition:transform .25s ease,visibility .25s;text-align:center;visibility:hidden}
+.toast.is-visible{transform:translate(-50%,0);visibility:visible}
+.toast-success{background:#166534}
+.toast-error{background:#991B1B}
+.toast-info{background:#1E3A8A}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:90;padding:20px}
+.modal-overlay[hidden]{display:none}
+.modal{background:#fff;border-radius:16px;padding:26px;max-width:480px;width:100%;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+.modal h3{margin-bottom:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hero-grid,.split,.grid-4,.grid-3,.list-cards{grid-template-columns:1fr 1fr}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-layout{grid-template-columns:1fr}
+  .sidebar{border-right:none;border-bottom:1px solid var(--border)}
+  .sidebar-inner{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .sidebar-title,.sidebar-note{display:none}
+  .side-link{white-space:nowrap;margin-bottom:0}
+  .main{padding:20px 18px 40px}
+}
+@media (max-width:720px){
+  .container{width:calc(100% - 32px)}
+  .hero-grid,.split,.grid-4,.grid-3,.grid-2,.list-cards,.form-grid,.kpi-grid{grid-template-columns:1fr}
+  .stepper{grid-template-columns:1fr 1fr}
+  .form-card{padding:22px}
+  .nav{font-size:.86rem}
+  .table th,.table td{font-size:.82rem}
+}
+@media print{
+  .topbar,.sidebar,.app-top,.accessibility-fab,.actions,.btn{display:none !important}
+  body{background:#fff}
+  .panel,.card{box-shadow:none;border-color:#CBD5E1}
+}
+
+/* ---------- shell de archivo único ---------- */
+[hidden]{display:none !important}
+.public-shell{padding:0 0 24px}
+.page-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.page-list li{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.page-list a{display:block;font-weight:600}
+@media(max-width:720px){.page-list{grid-template-columns:1fr}}
+
+</style></head>
+<body>
+<div id="shellHeader"></div>
+<div class="public-shell" id="publicShell" hidden><div class="container" id="publicView"></div></div>
+<div class="app-layout" id="appShell" hidden><aside class="sidebar" id="appSidebar"></aside><main class="main" id="appView"></main></div>
+<a class="accessibility-fab" href="#/P99" aria-label="Abrir ajustes de accesibilidad">A11y</a>
+<footer class="footer" id="shellFooter"><div class="container inner"><div><strong>CHARONT</strong> · Plataforma de Inscripción Digital Educativa · Vrs 5.1</div><div class="small">Estudiante · Gestor_Academico · Administrador_Sistema</div></div></footer>
+<template data-page="P01">
+<section class="hero"><div class="container hero-grid">
+  <div>
+    <div class="eyebrow">Plataforma de Inscripción Digital Educativa</div>
+    <h1>Postulación estudiantil digital, segura y trazable para múltiples instituciones.</h1>
+    <p class="lead">CHARONT centraliza la postulación, la validación documental, la interoperabilidad y la continuidad operativa en modo offline, con control por roles y cumplimiento normativo en la Versión 5.1.</p>
+    <div class="actions" style="margin-top:22px">
+      <a class="btn btn-primary" href="#/P02">Registrarme como estudiante</a>
+      <a class="btn btn-secondary" href="#/P03">Iniciar sesión</a>
+    </div>
+    <p class="small muted" style="margin-top:14px">¿Gestionas una institución o administras la plataforma? Tu cuenta la crea el Administrador_Sistema. <a href="#/P03#tipos-de-cuenta">Ver tipos de cuenta</a></p>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><span class="badge badge-blue">Multi-institución</span><span class="badge badge-red">Postulación digital</span><span class="badge badge-gray">Versión 5.1</span></div>
+  </div>
+  <div class="card card-pad">
+    <div class="badge badge-red" style="margin-bottom:12px">Vista general</div>
+    <h3>Gestión integral del proceso de postulación</h3>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="mini-stat"><div class="mini-k">Módulos</div><div class="mini-v">4</div><div class="small muted">Postulación, validación, interoperabilidad y offline.</div></div>
+      <div class="mini-stat"><div class="mini-k">Roles oficiales</div><div class="mini-v">3</div><div class="small muted">Estudiante, Gestor_Academico y Administrador_Sistema.</div></div>
+      <div class="mini-stat"><div class="mini-k">Estados</div><div class="mini-v">8</div><div class="small muted">Trazabilidad completa de la postulación.</div></div>
+      <div class="mini-stat"><div class="mini-k">Accesibilidad</div><div class="mini-v">AA</div><div class="small muted">Ajustes disponibles en toda la plataforma.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="como-funciona"><div class="container">
+  <div class="section-title"><div><div class="eyebrow">Cómo funciona</div><h2>Módulos principales</h2></div><p class="muted" style="max-width:520px">Cada módulo responde a los requisitos funcionales y reglas de negocio definidos en la documentación Vrs 5.1.</p></div>
+  <div class="grid-4">
+    <div class="card card-pad"><div class="icon red">01</div><h3>Postulación Digital</h3><p class="small muted">Registro, búsqueda de ofertas, envío de postulaciones y seguimiento por estados.</p></div>
+    <div class="card card-pad"><div class="icon blue">02</div><h3>Validación Documental</h3><p class="small muted">Carga de documentos, apoyo OCR y revisión manual por parte del Gestor Académico.</p></div>
+    <div class="card card-pad"><div class="icon blue">03</div><h3>Interoperabilidad</h3><p class="small muted">Integración con SIMAT por archivos planos y ERPs mediante API REST.</p></div>
+    <div class="card card-pad"><div class="icon red">04</div><h3>Offline y sincronización</h3><p class="small muted">Continuidad operativa con sincronización y resolución controlada de conflictos.</p></div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="section-title"><div><div class="eyebrow">Roles</div><h2>Cada perfil accede a lo que le corresponde</h2></div></div>
+  <div class="grid-3">
+    <div class="card card-pad"><span class="badge badge-red">Estudiante</span><h3 style="margin-top:10px">Postula y gestiona su proceso</h3><p class="small muted">Se registra por sí mismo, busca ofertas, envía postulaciones, carga documentos, consulta estados y ejerce derechos sobre sus datos.</p><a class="btn btn-secondary btn-sm" href="#/P02">Crear cuenta de estudiante</a></div>
+    <div class="card card-pad"><span class="badge badge-blue">Gestor_Academico</span><h3 style="margin-top:10px">Evalúa postulaciones de su institución</h3><p class="small muted">Gestiona ofertas, periodos, cupos, bandeja de postulaciones y revisión manual de documentos OCR. Su cuenta la crea el Administrador_Sistema.</p><a class="btn btn-secondary btn-sm" href="#/P03?rol=gest">Ir al acceso institucional</a></div>
+    <div class="card card-pad"><span class="badge badge-gray">Administrador_Sistema</span><h3 style="margin-top:10px">Opera y controla la plataforma</h3><p class="small muted">Perfil técnico: usuarios, instituciones, integraciones, auditoría, reportes técnicos e incidentes. No evalúa postulaciones ni revisa documentos de estudiantes.</p><a class="btn btn-secondary btn-sm" href="#/P03?rol=admin">Ir al acceso técnico</a></div>
+  </div>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="container"><div class="card card-pad">
+  <div class="eyebrow">Preguntas frecuentes</div><h2 style="margin-bottom:16px">Información clave</h2>
+  <div class="grid-2">
+    <div><h3>¿Quién puede registrarse?</h3><p class="small muted">Solo el rol Estudiante se autorregistra. Las cuentas de Gestor_Academico y Administrador_Sistema son creadas por el Administrador_Sistema.</p></div>
+    <div><h3>¿Qué significa postulación?</h3><p class="small muted">Es el proceso de solicitar cupo en una oferta educativa. En el modelo de datos la entidad se denomina Inscripcion.</p></div>
+    <div><h3>¿Se puede usar sin conexión?</h3><p class="small muted">Sí, con operaciones limitadas como guardar un borrador de postulación. Al recuperar la conexión, la sincronización conserva ambas versiones ante un conflicto.</p></div>
+    <div><h3>¿Cómo se protegen los datos?</h3><p class="small muted">El acceso se controla por rol, se registran eventos de auditoría y se gestionan las solicitudes de derechos del titular conforme a la normativa aplicable.</p></div>
+  </div>
+</div></div></section>
+</template>
+<template data-page="P02">
+<div class="form-shell narrow"><div class="card form-card">
+  <div class="breadcrumb"><a href="#/P01">Inicio</a> <span aria-hidden="true">/</span> <span>Registro de estudiante</span></div>
+  <div class="eyebrow">Acceso general</div><h1 style="font-size:2rem">Crear cuenta de estudiante</h1>
+  <p class="muted">Solo el rol Estudiante se autorregistra. Si eres Gestor_Academico o Administrador_Sistema, tu cuenta debe crearla el Administrador_Sistema.</p>
+  <div class="divider"></div>
+  <form data-validate data-success="Cuenta creada. Revisa tu correo para verificar el registro." data-success-target="#/P02B" novalidate>
+    <div class="form-grid">
+      <div class="form-group"><label for="nombres">Nombres</label><input id="nombres" name="nombres" required value="Mariana Alejandra"></div>
+      <div class="form-group"><label for="apellidos">Apellidos</label><input id="apellidos" name="apellidos" required value="Ríos Cárdenas"></div>
+      <div class="form-group"><label for="tipoDoc">Tipo de documento</label>
+        <select id="tipoDoc" name="tipoDoc" required><option value="">Selecciona una opción</option><option selected>Tarjeta de identidad</option><option>Cédula de ciudadanía</option><option>Registro civil</option></select></div>
+      <div class="form-group"><label for="numDoc">Número de documento</label><input id="numDoc" name="numDoc" required value="1029384756" inputmode="numeric"></div>
+      <div class="form-group"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required value="mariana.rios@correo.edu.co"></div>
+      <div class="form-group"><label for="nacimiento">Fecha de nacimiento</label><input id="nacimiento" name="nacimiento" type="date" required value="2008-06-14"></div>
+      <div class="form-group"><label for="clave">Contraseña</label><input id="clave" name="clave" type="password" required data-minlength="8" value="ContrasenaSegura1"><div class="helper">Mínimo 8 caracteres, con mayúscula, minúscula y número.</div></div>
+      <div class="form-group"><label for="clave2">Confirmar contraseña</label><input id="clave2" name="clave2" type="password" required data-match="#clave" value="ContrasenaSegura1"></div>
+      <div class="form-group full">
+        <label for="autoriza" style="display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--text)">
+          <input id="autoriza" name="autoriza" type="checkbox" required style="width:18px;height:18px;margin-top:3px;flex:0 0 auto">
+          <span>Autorizo el tratamiento de mis datos personales conforme a la política de privacidad y la normativa aplicable.</span>
+        </label>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:18px"><button type="submit" class="btn btn-primary">Registrarme</button><a class="btn btn-secondary" href="#/P01">Cancelar</a></div>
+  </form>
+  <div class="divider"></div>
+  <p class="small muted">¿Ya tienes cuenta? <a href="#/P03">Inicia sesión</a>. ¿No sabes qué tipo de cuenta tienes? <a href="#/P03#tipos-de-cuenta">Consulta la orientación de acceso</a>.</p>
+</div></div>
+</template>
+<template data-page="P02B">
+<div class="form-shell narrow"><div class="card form-card">
+  <div class="breadcrumb"><a href="#/P01">Inicio</a> <span aria-hidden="true">/</span> <a href="#/P02">Registro</a> <span aria-hidden="true">/</span> <span>Verificación</span></div>
+  <div class="eyebrow">Verificación de cuenta</div><h1 style="font-size:2rem">Verifica tu correo</h1>
+  <p class="muted">Enviamos un código de 6 dígitos al correo registrado. Ingrésalo para activar tu cuenta de Estudiante.</p>
+  <div class="alert alert-info">El código tiene vigencia limitada. Si no lo recibes, puedes solicitar un nuevo envío.</div>
+  <form data-validate data-success="Correo verificado. Bienvenido a CHARONT." data-success-target="#/P10" novalidate>
+    <div class="form-group" style="max-width:280px"><label for="codigo">Código de verificación</label>
+      <input id="codigo" name="codigo" required data-otp inputmode="numeric" maxlength="6" value="481926" style="letter-spacing:.2em;font-weight:700"></div>
+    <div class="helper">Formato: 6 dígitos numéricos.</div>
+    <div class="actions" style="margin-top:18px">
+      <button type="submit" class="btn btn-primary">Verificar</button>
+      <button type="button" class="btn btn-secondary" data-toast="Código reenviado al correo registrado." data-toast-kind="info">Reenviar código</button>
+      <a class="btn btn-ghost" href="#/P01">Cancelar</a>
+    </div>
+  </form>
+</div></div>
+</template>
+<template data-page="P03">
+<div class="form-shell"><div class="grid-2" style="align-items:start">
+  <div class="card form-card">
+    <div class="breadcrumb"><a href="#/P01">Inicio</a> <span aria-hidden="true">/</span> <span>Iniciar sesión</span></div>
+    <div class="eyebrow">Acceso a la plataforma</div><h1 style="font-size:2rem">Iniciar sesión</h1>
+    <p class="muted">Una sola entrada para los tres roles. El sistema identifica tu perfil a partir de las credenciales y los permisos de tu cuenta.</p>
+    <div class="alert alert-error" id="loginError" hidden>Las credenciales ingresadas no son válidas. Verifica tu correo y contraseña.</div>
+    <form id="loginForm" novalidate>
+      <div class="form-group"><label for="correoLogin">Correo electrónico</label><input id="correoLogin" name="correo" type="email" required autocomplete="username" value="mariana.rios@correo.edu.co"></div>
+      <div class="form-group" style="margin-top:12px"><label for="claveLogin">Contraseña</label><input id="claveLogin" name="clave" type="password" required autocomplete="current-password" data-minlength="8" value="ContrasenaSegura1"></div>
+      <div class="alert alert-info" style="margin-top:14px;margin-bottom:0">Tu rol no se elige aquí: el sistema lo determina con las credenciales y los permisos de la cuenta. Las cuentas Gestor_Academico y Administrador_Sistema pasan obligatoriamente por verificación multifactor.</div>
+      <div class="actions" style="margin-top:18px"><button type="submit" class="btn btn-primary" style="width:100%">Ingresar</button></div>
+    </form>
+    <div class="divider"></div>
+    <p class="small" style="margin-bottom:6px"><a href="#/P04">¿Olvidaste tu contraseña?</a></p>
+    <p class="small" style="margin-bottom:6px">¿No tienes cuenta? <a href="#/P02">Regístrate como estudiante</a>.</p>
+    <p class="small muted">Tras 5 intentos fallidos consecutivos, la cuenta se bloquea temporalmente por 30 minutos.</p>
+  </div>
+  <div>
+    <div class="card card-pad" style="margin-bottom:16px" id="cuentas-prueba">
+      <div class="eyebrow">Maqueta funcional</div><h2 style="font-size:1.25rem">Cuentas de prueba</h2>
+      <p class="small muted">Cada cuenta entra a un panel distinto. Carga una y pulsa “Ingresar”; así compruebas el enrutamiento por rol y el paso de verificación multifactor de los perfiles institucionales.</p>
+      <div class="detail-box" style="margin-bottom:10px">
+        <strong>Estudiante</strong>
+        <div class="small muted">mariana.rios@correo.edu.co · ContrasenaSegura1</div>
+        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px" data-demo-user="mariana.rios@correo.edu.co" data-demo-pass="ContrasenaSegura1">Usar esta cuenta</button>
+      </div>
+      <div class="detail-box" style="margin-bottom:10px">
+        <strong>Gestor_Academico</strong>
+        <div class="small muted">andrea.leon@central.edu.co · GestorCentral2026</div>
+        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px" data-demo-user="andrea.leon@central.edu.co" data-demo-pass="GestorCentral2026">Usar esta cuenta</button>
+      </div>
+      <div class="detail-box" style="margin-bottom:0">
+        <strong>Administrador_Sistema</strong>
+        <div class="small muted">camilo.torres@charont.edu.co · AdminCharont2026</div>
+        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px" data-demo-user="camilo.torres@charont.edu.co" data-demo-pass="AdminCharont2026">Usar esta cuenta</button>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Son datos de ejemplo de la maqueta: no corresponden a cuentas reales.</p>
+    </div>
+    <div class="card card-pad" id="tipos-de-cuenta">
+      <div class="eyebrow">Orientación</div><h2 style="font-size:1.4rem">¿Qué tipo de cuenta tengo?</h2>
+      <p class="small muted">La plataforma aplica el mismo formulario de acceso, pero cada rol tiene funciones distintas y controles de seguridad diferentes.</p>
+      <div class="detail-box" style="margin-bottom:10px"><strong>Estudiante</strong><div class="small muted">Te registraste tú mismo en CHARONT. Ingresas con tu correo y contraseña y llegas a tu panel de postulaciones.</div></div>
+      <div class="detail-box" style="margin-bottom:10px"><strong>Gestor_Academico</strong><div class="small muted">Cuenta creada por el Administrador_Sistema para una institución. Evalúa postulaciones y gestiona ofertas de su institución. Requiere verificación multifactor.</div></div>
+      <div class="detail-box" style="margin-bottom:10px"><strong>Administrador_Sistema</strong><div class="small muted">Cuenta técnica creada por otro administrador. Gestiona usuarios, instituciones e integraciones, y audita la operación. No evalúa postulaciones ni revisa documentos de estudiantes. Requiere verificación multifactor.</div></div>
+      <div class="alert alert-info" style="margin-bottom:0">Si no sabes qué cuenta tienes, escribe a <strong>soporte@charont.edu.co</strong> indicando tu nombre y el correo con el que te registraste. No compartas contraseñas.</div>
+    </div>
+    <div class="card card-pad" style="margin-top:16px">
+      <h3 style="font-size:1.05rem">¿Aún no tienes cuenta?</h3>
+      <p class="small muted">Solo el rol Estudiante puede crear su cuenta desde la plataforma.</p>
+      <a class="btn btn-primary btn-sm" href="#/P02">Registrarme como estudiante</a>
+    </div>
+  </div>
+</div></div>
+</template>
+<template data-page="P03B">
+<div class="form-shell narrow"><div class="card form-card">
+  <div class="breadcrumb"><a href="#/P01">Inicio</a> <span aria-hidden="true">/</span> <a href="#/P03">Iniciar sesión</a> <span aria-hidden="true">/</span> <span>Verificación</span></div>
+  <div class="eyebrow">Seguridad de acceso</div><h1 style="font-size:2rem">Verificación multifactor</h1>
+  <p class="muted">Este paso es obligatorio para las cuentas Gestor_Academico y Administrador_Sistema antes de entrar al panel. El código se valida contra el segundo factor configurado en la cuenta.</p>
+  <div class="alert alert-info">Si perdiste el acceso a tu segundo factor, solicita el restablecimiento al Administrador_Sistema. La cuenta no se desbloquea sin verificación válida.</div>
+  <p class="small" style="margin-bottom:4px">Cuenta en verificación: <strong id="rolMfa">Gestor_Academico</strong></p>
+  <form id="mfaForm" novalidate>
+    <div class="form-group"><label for="factor">Segundo factor</label>
+      <select id="factor" name="factor"><option selected>Autenticador (TOTP)</option><option>SMS al número registrado</option><option>Dispositivo de confianza</option></select></div>
+    <div class="form-group" style="margin-top:12px;max-width:280px"><label for="codigoMfa">Código de verificación</label>
+      <input id="codigoMfa" name="codigo" required data-otp inputmode="numeric" maxlength="6" value="839204" style="letter-spacing:.2em;font-weight:700"></div>
+    <div class="actions" style="margin-top:18px">
+      <button type="submit" class="btn btn-primary">Confirmar acceso</button>
+      <a class="btn btn-secondary" href="#/P03">Cancelar</a>
+    </div>
+    <p class="small muted" style="margin-top:14px">Si el código es incorrecto, podrás intentarlo nuevamente. El acceso solo se concede con una verificación válida.</p>
+  </form>
+  <p class="small muted">En esta maqueta se valida el formato de 6 dígitos; la comprobación contra el segundo factor real ocurre en el backend.</p>
+  
+</div></div>
+</template>
+<template data-page="P04">
+<div class="form-shell narrow"><div class="card form-card">
+  <div class="breadcrumb"><a href="#/P03">Iniciar sesión</a> <span aria-hidden="true">/</span> <span>Recuperar contraseña</span></div>
+  <div class="eyebrow">Recuperación de acceso</div><h1 style="font-size:2rem">Recuperar contraseña</h1>
+  <p class="muted">Ingresa el correo registrado en tu cuenta. Enviaremos un código para restablecer la contraseña.</p>
+  <form data-validate data-success="Código enviado al correo registrado." data-success-target="#/P04B" novalidate>
+    <div class="form-group"><label for="correoRecupera">Correo registrado</label><input id="correoRecupera" name="correo" type="email" required value="mariana.rios@correo.edu.co"></div>
+    <div class="actions" style="margin-top:18px"><button type="submit" class="btn btn-primary">Enviar código</button><a class="btn btn-secondary" href="#/P03">Volver</a></div>
+  </form>
+</div></div>
+</template>
+<template data-page="P04B">
+<div class="form-shell narrow"><div class="card form-card">
+  <div class="breadcrumb"><a href="#/P03">Iniciar sesión</a> <span aria-hidden="true">/</span> <span>Nueva contraseña</span></div>
+  <div class="eyebrow">Recuperación de acceso</div><h1 style="font-size:2rem">Crear nueva contraseña</h1>
+  <p class="muted">Ingresa el código recibido y define tu nueva contraseña. Al guardar volverás al inicio de sesión.</p>
+  <form data-validate data-success="Contraseña actualizada. Ya puedes iniciar sesión." data-success-target="#/P03" novalidate>
+    <div class="form-group" style="max-width:280px"><label for="otpRecupera">Código OTP</label><input id="otpRecupera" name="otp" required data-otp inputmode="numeric" maxlength="6" value="552901" style="letter-spacing:.15em;font-weight:700"></div>
+    <div class="form-grid" style="margin-top:14px">
+      <div class="form-group"><label for="nuevaClave">Nueva contraseña</label><input id="nuevaClave" name="nueva" type="password" required data-minlength="8" value="NuevaClave2026"></div>
+      <div class="form-group"><label for="nuevaClave2">Confirmar contraseña</label><input id="nuevaClave2" name="nueva2" type="password" required data-match="#nuevaClave" value="NuevaClave2026"></div>
+    </div>
+    <div class="helper">La contraseña debe cumplir la política de seguridad definida por la plataforma.</div>
+    <div class="actions" style="margin-top:18px"><button type="submit" class="btn btn-primary">Guardar contraseña</button><a class="btn btn-secondary" href="#/P03">Cancelar</a></div>
+  </form>
+</div></div>
+</template>
+<template data-page="P99">
+<div class="form-shell"><div class="card form-card">
+  <div class="breadcrumb">Configuración global <span aria-hidden="true">/</span> <span>Accesibilidad</span></div>
+  <div class="eyebrow">Preferencias</div><h1 style="font-size:2rem">Accesibilidad</h1>
+  <p class="muted">Ajusta la visualización y la interacción de la plataforma. Los cambios se aplican en todas las pantallas.</p>
+  <div class="grid-2" style="margin-top:20px">
+    <div class="card card-pad" style="box-shadow:none"><h3>Alto contraste</h3><p class="small muted">Refuerza el contraste de textos, botones y componentes interactivos.</p><label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="altoContraste" style="width:18px;height:18px"> Activar alto contraste</label></div>
+    <div class="card card-pad" style="box-shadow:none"><h3>Tamaño de letra</h3><p class="small muted">Aumenta el tamaño del texto para facilitar la lectura.</p><label class="small" for="tamano">Tamaño</label><select id="tamano"><option>Predeterminado</option><option selected>Grande</option><option>Extra grande</option></select></div>
+    <div class="card card-pad" style="box-shadow:none"><h3>Navegación por teclado</h3><p class="small muted">Mantiene visible el foco y un orden de tabulación coherente.</p><label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="focoVisible" checked style="width:18px;height:18px"> Mostrar indicadores de foco</label></div>
+    <div class="card card-pad" style="box-shadow:none"><h3>Lector de pantalla</h3><p class="small muted">Refuerza etiquetas, roles y descripciones para tecnologías de asistencia.</p><label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lector" checked style="width:18px;height:18px"> Compatibilidad mejorada</label></div>
+  </div>
+  <div class="actions" style="margin-top:20px">
+    <button type="button" class="btn btn-primary" data-toast="Preferencias de accesibilidad guardadas." data-back data-back-fallback="#/P01">Guardar y volver</button>
+    <button type="button" class="btn btn-secondary" data-back data-back-fallback="#/P01">Cancelar</button>
+  </div>
+  <p class="small muted" style="margin-top:12px">El destino de "Guardar y volver" es la pantalla desde la que abriste este panel.</p>
+</div></div>
+</template>
+<template data-page="P10">
+<div class="page-head">
+  <div><div class="eyebrow">Módulo Estudiante</div><h1>Panel del estudiante</h1><p class="muted">Consulta el estado de tus postulaciones y accede a lo que necesitas ahora.</p></div>
+  <div class="actions"><a class="btn btn-secondary" href="#/P15">Buscar ofertas educativas</a><a class="btn btn-primary" href="#/P11">Nueva postulación</a></div>
+</div>
+<div class="notice-offline">Modo offline activo: puedes continuar con operaciones limitadas, como guardar un borrador de postulación. Al recuperar conexión se sincroniza y, si hay conflicto, se conservan ambas versiones.</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Postulaciones activas</div><div class="value">0</div><div class="meta">Periodo 2026-2 abierto</div></div>
+  <div class="kpi"><div class="label">Última postulación</div><div class="value" style="font-size:1.4rem">Rechazada</div><div class="meta">Radicado CH-2025-000842 · 2025-2</div></div>
+  <div class="kpi"><div class="label">Documentos pendientes</div><div class="value">1</div><div class="meta">Certificado de notas por reemplazar</div></div>
+  <div class="kpi"><div class="label">Notificaciones</div><div class="value">2</div><div class="meta">Sin leer</div></div>
+</div>
+<div class="split">
+  <div class="panel">
+    <div class="panel-h"><h3 style="margin:0">Estado del periodo actual</h3><span class="status s-green">Inscripciones abiertas</span></div>
+    <div class="panel-b">
+      <p class="small">No tienes una postulación activa para 2026-2. Puedes postularte a una oferta mientras el periodo esté abierto y existan cupos disponibles.</p>
+      <div class="actions"><a class="btn btn-primary btn-sm" href="#/P15">Ver ofertas disponibles</a><a class="btn btn-secondary btn-sm" href="#/P13">Historial de postulaciones</a></div>
+      <div class="divider"></div>
+      <table class="table table-wrap"><tr><th>Última postulación</th><th>Institución</th><th>Estado</th><th>Fecha</th></tr>
+        <tr><td>Técnico en Sistemas</td><td>Institución Educativa Central</td><td><span class="status s-red">Rechazada</span></td><td>20/11/2025</td></tr></table>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><h3 style="margin:0">Notificaciones</h3><a class="small" href="#/P13">Ver historial</a></div>
+    <div class="panel-b"><div class="timeline">
+      <div class="t-item"><strong>Certificado de notas rechazado</strong><div class="small muted">El Gestor Académico solicitó una nueva carga del documento. Puedes reemplazarlo desde Mi perfil.</div><div class="small"><a href="#/P12">Ir a mis documentos</a></div></div>
+      <div class="t-item"><strong>Periodo 2026-2 abierto</strong><div class="small muted">Las inscripciones están disponibles hasta el 30/06/2026.</div></div>
+    </div></div>
+  </div>
+</div>
+</template>
+<template data-page="P15">
+<div class="page-head">
+  <div><div class="eyebrow">Módulo Estudiante</div><h1>Buscar ofertas educativas</h1><p class="muted">Explora programas publicados, filtra por criterios y revisa el detalle antes de postularte.</p></div>
+  <a class="btn btn-secondary" href="#/P10">Volver al panel</a>
+</div>
+<div class="panel"><div class="panel-b">
+  <div class="toolbar">
+    <input class="search" id="busquedaOfertas" placeholder="Buscar por programa o institución" data-filter-cards="#listaOfertas" data-filter-count="#contadorOfertas" aria-label="Buscar ofertas">
+    <select aria-label="Institución"><option>Todas las instituciones</option><option>Institución Educativa Central</option><option>Colegio Distrital Oriente</option></select>
+    <select aria-label="Periodo"><option>Todos los periodos</option><option selected>2026-2</option></select>
+    <select aria-label="Jornada"><option>Todas las jornadas</option><option>Mañana</option><option>Tarde</option></select>
+    <button type="button" class="btn btn-primary btn-sm" data-toast="Filtros aplicados al listado de ofertas.">Aplicar filtros</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="limpiarFiltros">Limpiar</button>
+  </div>
+  <p class="small muted" style="margin:10px 0 0" id="contadorOfertas">3 oferta(s) visible(s)</p>
+</div></div>
+<div class="list-cards" id="listaOfertas">
+  <div class="offer">
+    <span class="badge badge-green">Cupos disponibles</span>
+    <h3>Técnico en Desarrollo de Software</h3>
+    <div class="meta">Institución Educativa Central · Sede Norte · Jornada mañana</div>
+    <p class="small muted">Periodo 2026-2 · Inscripciones del 10/06/2026 al 30/06/2026 · 24 cupos disponibles.</p>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="#/P15B">Ver detalle</a><a class="btn btn-primary btn-sm" href="#/P11">Postularme</a></div>
+  </div>
+  <div class="offer">
+    <span class="badge badge-green">Cupos disponibles</span>
+    <h3>Técnico en Sistemas y Redes</h3>
+    <div class="meta">Institución Educativa Central · Sede Norte · Jornada tarde</div>
+    <p class="small muted">Periodo 2026-2 · Inscripciones del 10/06/2026 al 30/06/2026 · 18 cupos disponibles.</p>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="#/P15B">Ver detalle</a><a class="btn btn-primary btn-sm" href="#/P11">Postularme</a></div>
+  </div>
+  <div class="offer">
+    <span class="badge badge-gray">Sin cupos</span>
+    <h3>Técnico en Animación Digital</h3>
+    <div class="meta">Colegio Distrital Oriente · Sede Principal · Jornada mañana</div>
+    <p class="small muted">Periodo 2026-2 · Cupos agotados. Puedes consultar el detalle, pero no postularte.</p>
+    <div class="actions"><a class="btn btn-secondary btn-sm" href="#/P15B">Ver detalle</a><button type="button" class="btn btn-primary btn-sm" data-disabled-reason="No hay cupos disponibles en esta oferta para el periodo seleccionado.">Postularme</button></div>
+  </div>
+</div>
+</template>
+<template data-page="P15B">
+<div class="page-head">
+  <div><div class="eyebrow">Módulo Estudiante</div><h1>Detalle de oferta educativa</h1><p class="muted">Revisa la oferta, los documentos requeridos y los cupos antes de postularte.</p></div>
+  <div class="actions"><a class="btn btn-secondary" href="#/P15">Volver al listado</a><a class="btn btn-primary" href="#/P11">Postularme a esta oferta</a></div>
+</div>
+<div class="split">
+  <div class="panel"><div class="panel-b">
+    <span class="badge badge-green">Cupos disponibles</span>
+    <h2 style="margin-top:10px">Técnico en Desarrollo de Software</h2>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="detail-box"><div class="small muted">Institución / Sede</div><strong>Institución Educativa Central / Sede Norte</strong></div>
+      <div class="detail-box"><div class="small muted">Programa / Grado</div><strong>Formación técnica media</strong></div>
+      <div class="detail-box"><div class="small muted">Jornada</div><strong>Mañana</strong></div>
+      <div class="detail-box"><div class="small muted">Periodo de inscripción</div><strong>10/06/2026 - 30/06/2026</strong></div>
+      <div class="detail-box"><div class="small muted">Cupos disponibles</div><strong>24 de 40</strong></div>
+      <div class="detail-box"><div class="small muted">Estado del periodo</div><strong>Abierto</strong></div>
+    </div>
+    <div class="divider"></div>
+    <h3 style="font-size:1rem">Requisitos adicionales</h3>
+    <p class="small muted" style="margin-bottom:0">Haber aprobado el último grado de básica secundaria. La postulación no equivale a matrícula: el cupo se confirma con el estado Aceptada.</p>
+  </div></div>
+  <div>
+    <div class="panel"><div class="panel-h"><h3 style="margin:0">Documentos requeridos</h3></div><div class="panel-b">
+      <ul class="small muted" style="line-height:1.9;margin:0;padding-left:18px">
+        <li>Documento de identidad del estudiante (obligatorio).</li>
+        <li>Registro civil o tarjeta de identidad según la edad.</li>
+        <li>Certificado de notas del último grado aprobado.</li>
+        <li>Documento de identidad del acudiente, si el estudiante es menor de edad.</li>
+      </ul>
+      <div class="divider"></div>
+      <div class="small muted">La postulación solo se habilita durante el periodo vigente y cuando existan cupos disponibles.</div>
+    </div></div>
+    <div class="panel"><div class="panel-b">
+      <h3 style="font-size:1rem">¿Qué pasa después de postularte?</h3>
+      <div class="timeline">
+        <div class="t-item"><strong>Radicada</strong><div class="small muted">Recibes un número de radicado.</div></div>
+        <div class="t-item"><strong>En revisión</strong><div class="small muted">El Gestor Académico evalúa documentos y requisitos.</div></div>
+        <div class="t-item"><strong>Preseleccionada / Aceptada</strong><div class="small muted">Según cupos y criterios de la institución.</div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+</template>
+<template data-page="P11">
+<div class="page-head">
+  <div><div class="eyebrow">Módulo Estudiante</div><h1>Nueva postulación</h1><p class="muted">Completa los cinco pasos. Puedes guardar un borrador y continuar después.</p></div>
+  <a class="btn btn-secondary" href="#/P10">Volver al panel</a>
+</div>
+<div class="notice-offline">Modo offline activo: puedes guardar la postulación como borrador. El envío se habilita al recuperar conexión.</div>
+<div class="panel"><div class="panel-b">
+  <div class="stepper" aria-label="Progreso de la postulación">
+    <div class="step done">1. Oferta</div><div class="step done">2. Datos del estudiante</div><div class="step active">3. Acudiente</div><div class="step">4. Documentos</div><div class="step">5. Revisión</div>
+  </div>
+  <form data-validate data-success="Postulación enviada. Radicado CH-2026-001284." data-success-target="#/P11B" novalidate>
+    <section id="paso1"><h3>1. Oferta seleccionada</h3>
+      <div class="grid-2">
+        <div class="form-group"><label for="oferta">Oferta</label><input id="oferta" readonly value="Técnico en Desarrollo de Software - Institución Educativa Central"></div>
+        <div class="form-group"><label for="periodoP11">Periodo</label><input id="periodoP11" readonly value="2026-2 (10/06/2026 - 30/06/2026)"></div>
+      </div>
+      <p class="small"><a href="#/P15">Cambiar la oferta seleccionada</a></p>
+    </section>
+    <div class="divider"></div>
+    <section id="paso2"><h3>2. Datos del estudiante</h3>
+      <p class="small muted">Se cargan desde tu perfil. Si algo cambió, actualízalo en Mi perfil antes de enviar.</p>
+      <div class="grid-3">
+        <div class="detail-box"><div class="small muted">Nombre</div><strong>Mariana Alejandra Ríos Cárdenas</strong></div>
+        <div class="detail-box"><div class="small muted">Documento</div><strong>TI 1029384756</strong></div>
+        <div class="detail-box"><div class="small muted">Correo</div><strong>mariana.rios@correo.edu.co</strong></div>
+      </div>
+    </section>
+    <div class="divider"></div>
+    <section id="paso3"><h3>3. Datos del acudiente</h3>
+      <div class="alert alert-info">Este paso es obligatorio porque, según tu fecha de nacimiento, eres menor de edad.</div>
+      <div class="form-grid">
+        <div class="form-group"><label for="acNombres">Nombres del acudiente</label><input id="acNombres" name="acNombres" required value="Carlos Andrés"></div>
+        <div class="form-group"><label for="acApellidos">Apellidos del acudiente</label><input id="acApellidos" name="acApellidos" required value="Ríos Mendoza"></div>
+        <div class="form-group"><label for="acTipoDoc">Tipo de documento</label><select id="acTipoDoc" name="acTipoDoc" required><option selected>Cédula de ciudadanía</option><option>Cédula de extranjería</option></select></div>
+        <div class="form-group"><label for="acNumDoc">Número de documento</label><input id="acNumDoc" name="acNumDoc" required value="79845612"></div>
+        <div class="form-group"><label for="acCorreo">Correo electrónico</label><input id="acCorreo" name="acCorreo" type="email" required value="carlos.rios@correo.com"></div>
+        <div class="form-group"><label for="acTel">Teléfono de contacto</label><input id="acTel" name="acTel" required value="3104567890"></div>
+      </div>
+    </section>
+    <div class="divider"></div>
+    <section id="paso4"><h3>4. Documentos</h3>
+      <div class="form-grid">
+        <div class="form-group"><label for="docIdentidad">Documento de identidad (obligatorio)</label><input id="docIdentidad" name="docIdentidad" type="file" required><div class="helper">Formatos aceptados: PDF o imagen. Debe ser legible.</div></div>
+        <div class="form-group"><label for="docNotas">Certificado de notas (requerido por la oferta)</label><input id="docNotas" name="docNotas" type="file"><div class="helper">Si no lo adjuntas, el envío se detiene y se resalta este campo.</div></div>
+      </div>
+      <p class="small muted">Un documento duplicado impide continuar. Si el documento de identidad falta o es ilegible, la postulación permanece en este paso.</p>
+    </section>
+    <div class="divider"></div>
+    <section id="paso5"><h3>5. Revisión y confirmación</h3>
+      <table class="table table-wrap"><tr><th>Elemento</th><th>Resumen</th></tr>
+        <tr><td>Oferta</td><td>Desarrollo de Software · 2026-2</td></tr>
+        <tr><td>Acudiente</td><td>Carlos Andrés Ríos Mendoza · CC 79845612</td></tr>
+        <tr><td>Documentos</td><td>Documento de identidad y certificado de notas adjuntos</td></tr></table>
+      <div class="alert alert-info" style="margin-top:14px">Al enviar, la postulación pasa al estado Radicada y recibes un número de radicado. No equivale a matrícula.</div>
+    </section>
+    <div class="actions" style="margin-top:20px">
+      <button type="submit" class="btn btn-primary">Enviar postulación</button>
+      <button type="button" class="btn btn-secondary" data-confirm="Se guardará la postulación como borrador. Podrás continuar después desde tu panel." data-target="#/P10">Guardar como borrador</button>
+      <a class="btn btn-ghost" href="#/P10">Cancelar</a>
+    </div>
+  </form>
+</div></div>
+</template>
+<template data-page="P11B">
+<div class="page-head"><div><div class="eyebrow">Módulo Estudiante</div><h1>Postulación enviada</h1><p class="muted">La postulación quedó radicada y cuenta con trazabilidad completa.</p></div></div>
+<div class="panel"><div class="panel-b">
+  <div class="alert alert-success"><strong>Envío exitoso.</strong> Tu postulación fue radicada y se encuentra en estado inicial Radicada.</div>
+  <div class="grid-3" style="margin-top:18px">
+    <div class="detail-box"><div class="small muted">Número de radicado</div><strong>CH-2026-001284</strong></div>
+    <div class="detail-box"><div class="small muted">Estado inicial</div><strong><span class="status s-blue">Radicada</span></strong></div>
+    <div class="detail-box"><div class="small muted">Fecha y hora</div><strong>12/06/2026 09:42 a. m.</strong></div>
+  </div>
+  <div class="divider"></div>
+  <h3>Resumen de la postulación</h3>
+  <div class="table-wrap"><table class="table"><tr><th>Oferta</th><th>Institución</th><th>Periodo</th><th>Documentos</th></tr>
+    <tr><td>Técnico en Desarrollo de Software</td><td>Institución Educativa Central</td><td>2026-2</td><td>2 documentos cargados</td></tr></table></div>
+  <p class="small muted" style="margin-top:12px">Recibirás notificaciones por correo cuando cambie el estado. Si eres menor de edad, también se notifica al acudiente.</p>
+  <div class="actions"><a class="btn btn-primary" href="#/P13">Ver mis postulaciones</a><a class="btn btn-secondary" href="#/P10">Volver al panel</a><a class="btn btn-ghost" href="#/P14">¿Y ahora qué sigue?</a></div>
+</div></div>
+</template>
+<template data-page="P12">
+<div class="page-head"><div><div class="eyebrow">Módulo Estudiante</div><h1>Mi perfil</h1><p class="muted">Gestiona tus datos, documentos, seguridad y solicitudes sobre tus datos personales.</p></div><a class="btn btn-secondary" href="#/P10">Volver al panel</a></div>
+<form data-validate data-success="Datos personales actualizados correctamente." novalidate>
+  <div class="grid-2">
+    <div class="panel"><div class="panel-h"><h3 style="margin:0">Datos personales</h3></div><div class="panel-b form-grid">
+      <div class="form-group"><label for="pNombres">Nombres</label><input id="pNombres" name="nombres" required value="Mariana Alejandra"></div>
+      <div class="form-group"><label for="pApellidos">Apellidos</label><input id="pApellidos" name="apellidos" required value="Ríos Cárdenas"></div>
+      <div class="form-group"><label for="pTipoDoc">Tipo de documento</label><input id="pTipoDoc" readonly value="Tarjeta de identidad"><div class="helper">El tipo y número de documento no se editan desde el perfil.</div></div>
+      <div class="form-group"><label for="pNumDoc">Número de documento</label><input id="pNumDoc" readonly value="1029384756"></div>
+      <div class="form-group full"><label for="pCorreo">Correo electrónico</label><input id="pCorreo" name="correo" type="email" required value="mariana.rios@correo.edu.co"></div>
+    </div></div>
+    <div class="panel"><div class="panel-h"><h3 style="margin:0">Datos del acudiente</h3><span class="badge badge-blue">Obligatorio: menor de edad</span></div><div class="panel-b form-grid">
+      <div class="form-group full"><label for="aNombre">Nombre completo</label><input id="aNombre" name="acudiente" required value="Carlos Andrés Ríos Mendoza"></div>
+      <div class="form-group"><label for="aDoc">Documento</label><input id="aDoc" required value="CC 79845612"></div>
+      <div class="form-group"><label for="aCorreo">Correo</label><input id="aCorreo" type="email" required value="carlos.rios@correo.com"></div>
+    </div></div>
+  </div>
+  <div class="actions" style="margin-bottom:18px"><button type="submit" class="btn btn-primary">Guardar cambios</button><button type="button" class="btn btn-secondary" onclick="this.form.reset()" data-toast="Cambios descartados: se restauraron los valores guardados." data-toast-kind="info">Descartar cambios</button></div>
+</form>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Documentos</h3></div><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Documento</th><th>Estado de validación</th><th>Acción</th></tr>
+  <tr><td>Documento de identidad</td><td><span class="status s-green">Validado</span></td><td><button type="button" class="btn btn-secondary btn-sm" data-toast="Vista previa del documento de identidad.">Ver</button></td></tr>
+  <tr><td>Certificado de notas</td><td><span class="status s-red">Rechazado: ilegible</span></td><td><button type="button" class="btn btn-primary btn-sm" data-confirm="Vas a reemplazar el certificado de notas rechazado. El nuevo archivo quedará en revisión.">Reemplazar</button></td></tr>
+</table></div>
+<p class="small muted" style="margin-top:10px">Si un documento es rechazado, recibes una notificación y puedes cargar uno nuevo mientras la postulación lo permita.</p>
+</div></div>
+<div class="grid-2">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Seguridad</h3></div><div class="panel-b">
+    <form data-validate data-success="Contraseña actualizada correctamente." novalidate>
+      <div class="form-group"><label for="claveActual">Contraseña actual</label><input id="claveActual" type="password" required data-minlength="8" value="ContrasenaSegura1"></div>
+      <div class="form-group" style="margin-top:12px"><label for="claveNueva">Nueva contraseña</label><input id="claveNueva" type="password" required data-minlength="8"></div>
+      <div class="form-group" style="margin-top:12px"><label for="claveNueva2">Confirmar nueva contraseña</label><input id="claveNueva2" type="password" required data-match="#claveNueva"></div>
+      <div class="actions" style="margin-top:14px"><button type="submit" class="btn btn-secondary btn-sm">Actualizar contraseña</button></div>
+    </form>
+  </div></div>
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Mis derechos y solicitudes de datos</h3></div><div class="panel-b">
+    <p class="small muted">Puedes consultar, rectificar, solicitar la supresión o revocar la autorización de tratamiento de tus datos.</p>
+    <div class="table-wrap"><table class="table"><tr><th>Solicitud</th><th>Tipo</th><th>Estado</th></tr>
+      <tr><td>ST-2026-0041</td><td>Consulta</td><td><span class="status s-blue">En trámite</span></td></tr></table></div>
+    <button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" data-confirm="Se creará una nueva solicitud de derechos sobre tus datos personales. Podrás hacer seguimiento desde esta sección.">Crear nueva solicitud</button>
+  </div></div>
+</div>
+</template>
+<template data-page="P13">
+<div class="page-head"><div><div class="eyebrow">Módulo Estudiante</div><h1>Mis postulaciones</h1><p class="muted">Historial y detalle de tus postulaciones. Los estados posibles son ocho: Borrador, Radicada, En revisión, Preseleccionada, Aceptada, Rechazada, Retirada y Suspendida.</p></div><a class="btn btn-secondary" href="#/P10">Volver al panel</a></div>
+<div class="panel"><div class="panel-b">
+  <div class="toolbar" style="margin-bottom:14px">
+    <input class="search" id="buscarPost" placeholder="Buscar por radicado u oferta" data-filter-table="#tablaPost" data-filter-count="#contadorPost" aria-label="Buscar postulaciones">
+    <span class="small muted" id="contadorPost">3 resultado(s)</span>
+  </div>
+  <div class="table-wrap"><table class="table" id="tablaPost">
+    <tr><th>Radicado</th><th>Oferta</th><th>Periodo</th><th>Estado</th><th>Última actualización</th><th>Detalle</th></tr>
+    <tr><td>CH-2026-001284</td><td>Técnico en Desarrollo de Software</td><td>2026-2</td><td><span class="status s-blue">En revisión</span></td><td>12/06/2026</td>
+      <td><a class="btn btn-secondary btn-sm" href="#detalle-1284">Ver detalle</a></td></tr>
+    <tr><td>CH-2025-000842</td><td>Técnico en Sistemas</td><td>2025-2</td><td><span class="status s-red">Rechazada</span></td><td>20/11/2025</td>
+      <td><a class="btn btn-secondary btn-sm" href="#detalle-842">Ver detalle</a></td></tr>
+    <tr><td>CH-2025-000311</td><td>Técnico en Multimedia</td><td>2025-1</td><td><span class="status s-gray">Retirada</span></td><td>15/03/2025</td>
+      <td><a class="btn btn-secondary btn-sm" href="#detalle-311">Ver detalle</a></td></tr>
+  </table></div>
+</div></div>
+
+<div class="panel" id="detalle-1284"><div class="panel-h"><h3 style="margin:0">Detalle CH-2026-001284</h3><span class="status s-blue">En revisión</span></div><div class="panel-b split">
+  <div>
+    <div class="table-wrap"><table class="table"><tr><th>Campo</th><th>Información</th></tr>
+      <tr><td>Oferta</td><td>Técnico en Desarrollo de Software · Institución Educativa Central</td></tr>
+      <tr><td>Periodo</td><td>2026-2</td></tr>
+      <tr><td>Documentos</td><td>Documento de identidad: validado. Certificado de notas: en revisión manual.</td></tr></table></div>
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="btn btn-secondary btn-sm" data-export="pdf">Descargar comprobante</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-confirm="Vas a retirar la postulación CH-2026-001284. Esta acción cambia el estado a Retirada y debe registrar un motivo.">Retirar postulación</button>
+    </div>
+    <p class="small muted" style="margin-top:10px">La corrección solo está disponible si el estado y las reglas de negocio lo permiten. En estado En revisión no se habilita.</p>
+  </div>
+  <div><h4>Historial de estados</h4><div class="timeline">
+    <div class="t-item"><strong>Radicada</strong><div class="small muted">12/06/2026 09:42 · Postulación recibida.</div></div>
+    <div class="t-item"><strong>En revisión</strong><div class="small muted">12/06/2026 14:10 · Asignada al Gestor Académico.</div></div>
+  </div></div>
+</div></div>
+
+<div class="panel" id="detalle-842"><div class="panel-h"><h3 style="margin:0">Detalle CH-2025-000842</h3><span class="status s-red">Rechazada</span></div><div class="panel-b">
+  <p class="small"><strong>Motivo registrado:</strong> documentación incompleta al cierre del periodo.</p>
+  <p class="small muted">Puedes postularte de nuevo en un periodo abierto con una oferta que tenga cupos.</p>
+  <a class="btn btn-primary btn-sm" href="#/P15">Buscar una nueva oferta</a>
+</div></div>
+
+<div class="panel" id="detalle-311"><div class="panel-h"><h3 style="margin:0">Detalle CH-2025-000311</h3><span class="status s-gray">Retirada</span></div><div class="panel-b">
+  <p class="small"><strong>Motivo registrado:</strong> retiro solicitado por el estudiante.</p>
+  <p class="small muted">Una postulación retirada no puede reactivarse. Debes crear una nueva postulación en un periodo abierto.</p>
+</div></div>
+</template>
+<template data-page="P14">
+<div class="page-head"><div><div class="eyebrow">Módulo Estudiante</div><h1>Centro de ayuda</h1><p class="muted">Respuestas sobre el proceso de postulación, los estados y los canales de soporte.</p></div><a class="btn btn-secondary" href="#/P10">Volver al panel</a></div>
+<div class="grid-2">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Preguntas frecuentes</h3></div><div class="panel-b">
+    <details class="disclosure" open><summary>¿Qué significa cada estado de mi postulación?</summary>
+      <div class="small muted"><strong>Borrador:</strong> guardada sin envío. <strong>Radicada:</strong> recibida con número de radicado. <strong>En revisión:</strong> en evaluación por el gestor. <strong>Preseleccionada:</strong> cumple criterios iniciales. <strong>Aceptada:</strong> cupo asignado. <strong>Rechazada:</strong> no aprobada, con motivo. <strong>Retirada:</strong> cancelada por el estudiante. <strong>Suspendida:</strong> detenida por una regla o validación.</div>
+    </details>
+    <details class="disclosure"><summary>¿Puedo corregir una postulación enviada?</summary>
+      <div class="small muted">Solo cuando el estado y las reglas de negocio lo permiten. La acción aparece en Mis postulaciones como “Corregir y reenviar”. En estado En revisión no está disponible.</div>
+    </details>
+    <details class="disclosure"><summary>¿Qué pasa si no tengo conexión?</summary>
+      <div class="small muted">Puedes guardar borradores. Al recuperar la conexión el sistema sincroniza; si hay conflicto, conserva ambas versiones y te notifica para que elijas cuál mantener.</div>
+    </details>
+    <details class="disclosure"><summary>¿Postularme garantiza el cupo?</summary>
+      <div class="small muted">No. La postulación inicia el proceso. El cupo se confirma cuando la postulación queda en estado Aceptada.</div>
+    </details>
+    <details class="disclosure"><summary>¿Cómo ejerzo mis derechos sobre mis datos?</summary>
+      <div class="small muted">Desde Mi perfil, sección “Mis derechos y solicitudes de datos”, puedes consultar, rectificar, solicitar supresión o revocar la autorización, y hacer seguimiento a cada solicitud.</div>
+    </details>
+  </div></div>
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Contacto de soporte</h3></div><div class="panel-b">
+    <div class="detail-box" style="margin-bottom:10px"><strong>Correo de soporte</strong><div class="small"><a href="mailto:soporte@charont.edu.co">soporte@charont.edu.co</a></div></div>
+    <div class="detail-box" style="margin-bottom:10px"><strong>Horario de atención</strong><div class="small muted">Lunes a viernes, 8:00 a. m. a 5:00 p. m. (America/Bogota)</div></div>
+    <div class="detail-box" style="margin-bottom:10px"><strong>Antes de escribir</strong><div class="small muted">Ten a mano tu número de radicado, tu documento de identidad y una descripción clara del inconveniente.</div></div>
+    <div class="detail-box"><strong>Seguridad</strong><div class="small muted">El soporte nunca solicita tu contraseña ni códigos de verificación.</div></div>
+    <div class="actions" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="mailto:soporte@charont.edu.co">Escribir a soporte</a><a class="btn btn-secondary btn-sm" href="#/P13">Ver mis postulaciones</a></div>
+  </div></div>
+</div>
+</template>
+<template data-page="P30">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Panel del gestor académico</h1><p class="muted">Postulaciones, cupos, periodos y alertas de validación documental de tu institución.</p></div>
+<div class="actions"><a class="btn btn-secondary" href="#/P33">Bandeja de postulaciones</a><a class="btn btn-primary" href="#/P31">Gestionar ofertas</a></div></div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Postulaciones del periodo</div><div class="value">128</div><div class="meta">2026-2</div></div>
+  <div class="kpi"><div class="label">Pendientes de revisión</div><div class="value">23</div><div class="meta">Requieren tu acción</div></div>
+  <div class="kpi"><div class="label">Cupos disponibles</div><div class="value">74</div><div class="meta">En ofertas activas</div></div>
+  <div class="kpi"><div class="label">Alertas OCR</div><div class="value">5</div><div class="meta">Confianza menor al 85%</div></div>
+</div>
+<div class="split">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Postulaciones recientes</h3><a class="small" href="#/P33">Abrir bandeja</a></div><div class="panel-b"><div class="table-wrap"><table class="table">
+    <tr><th>Radicado</th><th>Estudiante</th><th>Programa</th><th>Estado</th></tr>
+    <tr><td>CH-2026-001284</td><td>Mariana Ríos</td><td>Desarrollo de Software</td><td><span class="status s-blue">En revisión</span></td></tr>
+    <tr><td>CH-2026-001290</td><td>Juan Pérez</td><td>Sistemas y Redes</td><td><span class="status s-amber">Radicada</span></td></tr>
+    <tr><td>CH-2026-001301</td><td>Laura Gómez</td><td>Desarrollo de Software</td><td><span class="status s-blue">Preseleccionada</span></td></tr>
+  </table></div></div></div>
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Tareas pendientes</h3></div><div class="panel-b">
+    <div class="detail-box" style="margin-bottom:10px"><strong>5 documentos por revisar</strong><div class="small muted">Confianza OCR por debajo del umbral o marcados para revisión manual.</div><a class="small" href="#/P35">Ir a revisión OCR</a></div>
+    <div class="detail-box" style="margin-bottom:10px"><strong>23 postulaciones sin evaluar</strong><div class="small muted">Prioriza las del periodo vigente.</div><a class="small" href="#/P33">Ir a la bandeja</a></div>
+    <div class="detail-box"><strong>1 periodo por cerrar</strong><div class="small muted">2026-2 cierra el 30/06/2026.</div><a class="small" href="#/P32">Ver periodos</a></div>
+  </div></div>
+</div>
+</template>
+<template data-page="P31">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Gestión de ofertas y cupos</h1><p class="muted">Crea y edita ofertas por programa, periodo y sede. Define documentos requeridos y cupos disponibles.</p></div></div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Ofertas de la institución</h3></div><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Programa</th><th>Periodo</th><th>Sede / Jornada</th><th>Cupos</th><th>Estado</th></tr>
+  <tr><td>Técnico en Desarrollo de Software</td><td>2026-2</td><td>Sede Norte / Mañana</td><td>24 de 40</td><td><span class="status s-green">Activa</span></td></tr>
+  <tr><td>Técnico en Sistemas y Redes</td><td>2026-2</td><td>Sede Norte / Tarde</td><td>18 de 35</td><td><span class="status s-green">Activa</span></td></tr>
+  <tr><td>Técnico en Animación Digital</td><td>2026-2</td><td>Sede Principal / Mañana</td><td>0 de 20</td><td><span class="status s-gray">Inactiva</span></td></tr>
+</table></div></div></div>
+<details class="disclosure"><summary>Crear una nueva oferta</summary>
+  <form data-validate data-success="Oferta creada y publicada en el periodo seleccionado." novalidate>
+    <div class="form-grid" style="margin-top:8px">
+      <div class="form-group"><label for="oPrograma">Programa</label><input id="oPrograma" name="programa" required placeholder="Nombre del programa"></div>
+      <div class="form-group"><label for="oPeriodo">Periodo</label><select id="oPeriodo" name="periodo" required><option value="">Selecciona</option><option selected>2026-2</option><option>2026-1</option></select></div>
+      <div class="form-group"><label for="oSede">Sede</label><input id="oSede" name="sede" required value="Sede Norte"></div>
+      <div class="form-group"><label for="oJornada">Jornada</label><select id="oJornada" name="jornada" required><option selected>Mañana</option><option>Tarde</option><option>Noche</option></select></div>
+      <div class="form-group"><label for="oCupos">Cupos</label><input id="oCupos" name="cupos" type="number" min="1" required value="30"></div>
+      <div class="form-group"><label for="oEstado">Estado</label><select id="oEstado" name="estado" required><option selected>Activa</option><option>Inactiva</option></select></div>
+      <div class="form-group full"><label for="oDocs">Documentos requeridos</label><textarea id="oDocs" name="docs" rows="3" required>Documento de identidad, certificado de notas, documento del acudiente si es menor de edad.</textarea></div>
+    </div>
+    <div class="actions" style="margin-top:12px"><button type="submit" class="btn btn-primary">Guardar oferta</button><button type="button" class="btn btn-secondary" data-toast="Creación de oferta cancelada." data-toast-kind="info">Cancelar</button></div>
+  </form>
+</details>
+<details class="disclosure"><summary>Editar la oferta seleccionada: Técnico en Desarrollo de Software</summary>
+  <form data-validate data-success="Cambios de la oferta guardados correctamente." novalidate>
+    <div class="form-grid" style="margin-top:8px">
+      <div class="form-group"><label for="ePrograma">Programa</label><input id="ePrograma" name="programa" required value="Técnico en Desarrollo de Software"></div>
+      <div class="form-group"><label for="ePeriodo">Periodo</label><select id="ePeriodo" name="periodo" required><option selected>2026-2</option></select></div>
+      <div class="form-group"><label for="eSede">Sede</label><input id="eSede" name="sede" required value="Sede Norte"></div>
+      <div class="form-group"><label for="eJornada">Jornada</label><select id="eJornada" name="jornada" required><option selected>Mañana</option><option>Tarde</option></select></div>
+      <div class="form-group"><label for="eCupos">Cupos disponibles</label><input id="eCupos" name="cupos" type="number" min="0" required value="24"></div>
+      <div class="form-group"><label for="eEstado">Estado</label><select id="eEstado" name="estado" required><option selected>Activa</option><option>Inactiva</option></select></div>
+      <div class="form-group full"><label for="eDocs">Documentos requeridos</label><textarea id="eDocs" name="docs" rows="3" required>Documento de identidad, certificado de notas, documento del acudiente si es menor de edad.</textarea></div>
+    </div>
+    <div class="actions" style="margin-top:12px"><button type="submit" class="btn btn-primary">Guardar cambios</button><a class="btn btn-secondary" href="#/P30">Volver al panel</a></div>
+  </form>
+</details>
+</template>
+<template data-page="P32">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Periodos de inscripción</h1><p class="muted">Define fechas de apertura y cierre, y asocia cada periodo a los programas de la institución.</p></div></div>
+<div class="panel"><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Periodo</th><th>Programa asociado</th><th>Apertura</th><th>Cierre</th><th>Estado</th></tr>
+  <tr><td>2026-2</td><td>Desarrollo de Software</td><td>10/06/2026</td><td>30/06/2026</td><td><span class="status s-green">Abierto</span></td></tr>
+  <tr><td>2026-2</td><td>Sistemas y Redes</td><td>10/06/2026</td><td>30/06/2026</td><td><span class="status s-green">Abierto</span></td></tr>
+  <tr><td>2026-1</td><td>Animación Digital</td><td>15/01/2026</td><td>31/01/2026</td><td><span class="status s-gray">Cerrado</span></td></tr>
+</table></div></div></div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Configurar periodo</h3></div><div class="panel-b">
+  <form data-validate data-success="Periodo guardado. Las fechas se aplican a las ofertas asociadas." novalidate>
+    <div class="form-grid">
+      <div class="form-group"><label for="periodo">Periodo</label><input id="periodo" name="periodo" required value="2026-2"></div>
+      <div class="form-group"><label for="programa">Programa</label><input id="programa" name="programa" required value="Desarrollo de Software"></div>
+      <div class="form-group"><label for="apertura">Fecha de apertura</label><input id="apertura" name="apertura" type="date" required value="2026-06-10"></div>
+      <div class="form-group"><label for="cierre">Fecha de cierre</label><input id="cierre" name="cierre" type="date" required value="2026-06-30"></div>
+    </div>
+    <div class="helper" style="margin-top:8px">La fecha de cierre debe ser posterior a la de apertura. Si el periodo está cerrado, las postulaciones no se habilitan.</div>
+    <div class="actions" style="margin-top:14px"><button type="submit" class="btn btn-primary">Guardar periodo</button><a class="btn btn-secondary" href="#/P30">Volver al panel</a></div>
+  </form>
+</div></div>
+</template>
+<template data-page="P33">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Bandeja de postulaciones</h1><p class="muted">Revisa y actualiza el estado de las postulaciones de tu institución. Solo ves estudiantes con postulación a esta institución.</p></div><a class="btn btn-secondary" href="#/P30">Volver al panel</a></div>
+<div class="panel"><div class="panel-b"><div class="toolbar">
+  <input class="search" id="buscarBandeja" placeholder="Buscar por radicado o estudiante" data-filter-table="#tablaBandeja" data-filter-count="#contadorBandeja" aria-label="Buscar en la bandeja">
+  <select aria-label="Filtrar por estado"><option>Todos los estados</option><option>Radicada</option><option selected>En revisión</option><option>Preseleccionada</option><option>Aceptada</option><option>Rechazada</option></select>
+  <select aria-label="Filtrar por programa"><option>Todos los programas</option><option selected>Desarrollo de Software</option></select>
+  <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:16px;height:16px"> Solo con documentos pendientes</label>
+  <span class="small muted" id="contadorBandeja">2 resultado(s)</span>
+</div></div></div>
+<div class="split">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Postulaciones</h3></div><div class="panel-b"><div class="table-wrap"><table class="table" id="tablaBandeja">
+    <tr><th>Radicado</th><th>Estudiante</th><th>Estado</th><th>Documentos</th></tr>
+    <tr><td><a href="#detalle-p33">CH-2026-001284</a></td><td>Mariana Ríos</td><td><span class="status s-blue">En revisión</span></td><td><span class="status s-amber">1 pendiente</span></td></tr>
+    <tr><td>CH-2026-001290</td><td>Juan Pérez</td><td><span class="status s-amber">Radicada</span></td><td><span class="status s-green">Completos</span></td></tr>
+  </table></div></div></div>
+  <div class="panel" id="detalle-p33"><div class="panel-h"><h3 style="margin:0">Evaluar CH-2026-001284</h3><span class="status s-blue">En revisión</span></div><div class="panel-b">
+    <p class="small"><strong>Estudiante:</strong> Mariana Ríos · TI 1029384756</p>
+    <p class="small"><strong>Oferta:</strong> Técnico en Desarrollo de Software · 2026-2</p>
+    <p class="small"><strong>Documentos:</strong> identidad validada; certificado de notas en revisión manual.</p>
+    <div class="actions" style="margin-bottom:12px"><a class="btn btn-secondary btn-sm" href="#/P35">Revisar documento</a><a class="btn btn-secondary btn-sm" href="#/P52">Ver ficha del estudiante</a></div>
+    <form data-validate data-success="Estado actualizado. Se notificó al estudiante." data-success-target="#/P33B" novalidate>
+      <div class="form-group"><label for="nuevoEstado">Cambiar estado</label>
+        <select id="nuevoEstado" name="estado" required><option>En revisión</option><option selected>Preseleccionada</option><option>Aceptada</option><option>Rechazada</option><option>Suspendida</option></select></div>
+      <div class="form-group" style="margin-top:10px"><label for="motivo">Motivo u observación</label>
+        <textarea id="motivo" name="motivo" rows="3" data-watch="#nuevoEstado" data-required-when="Rechazada">Cumple los requisitos iniciales y la documentación base está validada.</textarea>
+        <div class="helper">Obligatorio cuando el estado es Rechazada.</div></div>
+      <div class="actions" style="margin-top:14px"><button type="submit" class="btn btn-primary btn-sm">Confirmar acción</button><button type="button" class="btn btn-ghost btn-sm" data-toast="Evaluación cancelada. No se modificó el estado de la postulación." data-toast-kind="info">Cancelar</button></div>
+    </form>
+  </div></div>
+</div>
+</template>
+<template data-page="P33B">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Acción registrada</h1><p class="muted">El cambio de estado se aplicó y la notificación quedó registrada.</p></div></div>
+<div class="panel"><div class="panel-b">
+  <div class="alert alert-success"><strong>Acción completada.</strong> La postulación fue actualizada correctamente.</div>
+  <div class="grid-3" style="margin-top:18px">
+    <div class="detail-box"><div class="small muted">Radicado</div><strong>CH-2026-001284</strong></div>
+    <div class="detail-box"><div class="small muted">Nuevo estado</div><strong><span class="status s-blue">Preseleccionada</span></strong></div>
+    <div class="detail-box"><div class="small muted">Notificación</div><strong>Enviada al estudiante</strong></div>
+  </div>
+  <p class="small muted" style="margin-top:14px">Si el estudiante es menor de edad, la notificación también se envía al acudiente. El cambio queda registrado en auditoría.</p>
+  <div class="actions"><a class="btn btn-primary" href="#/P33">Volver a la bandeja</a><a class="btn btn-secondary" href="#/P57">Ver evento en auditoría</a></div>
+</div></div>
+</template>
+<template data-page="P34">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Reportes de postulaciones</h1><p class="muted">Indicadores de postulaciones por estado, ocupación de cupos y exportaciones permitidas. No incluye información académica posterior a la matrícula.</p></div>
+<div class="actions"><button type="button" class="btn btn-secondary" data-export="pdf">Exportar PDF</button><button type="button" class="btn btn-primary" data-export="csv" data-export-table="#tablaReporte">Exportar CSV</button></div></div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Radicadas</div><div class="value">34</div><div class="meta">Periodo actual</div></div>
+  <div class="kpi"><div class="label">En revisión</div><div class="value">23</div><div class="meta">Pendientes</div></div>
+  <div class="kpi"><div class="label">Aceptadas</div><div class="value">41</div><div class="meta">Cupos asignados</div></div>
+  <div class="kpi"><div class="label">Ocupación</div><div class="value">68%</div><div class="meta">Cupos del periodo</div></div>
+</div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Resumen por oferta</h3></div><div class="panel-b"><div class="table-wrap"><table class="table" id="tablaReporte">
+  <tr><th>Oferta</th><th>Cupos</th><th>Postulaciones</th><th>Aceptadas</th><th>Rechazadas</th><th>Ocupación</th></tr>
+  <tr><td>Desarrollo de Software</td><td>40</td><td>58</td><td>27</td><td>6</td><td>67%</td></tr>
+  <tr><td>Sistemas y Redes</td><td>35</td><td>44</td><td>14</td><td>4</td><td>40%</td></tr>
+</table></div>
+<p class="small muted" style="margin-top:10px">Los reportes de este módulo no incluyen matrícula formal ni calificaciones.</p>
+</div></div>
+</template>
+<template data-page="P35">
+<div class="page-head"><div><div class="eyebrow">Institución Educativa Central</div><h1>Revisión manual de documentos (OCR)</h1><p class="muted">Documentos con confianza OCR menor al 85% o marcados para validación manual. Esta revisión la realiza el Gestor_Academico.</p></div><a class="btn btn-secondary" href="#/P30">Volver al panel</a></div>
+<div class="panel"><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Radicado</th><th>Estudiante</th><th>Documento</th><th>Confianza OCR</th><th>Estado</th></tr>
+  <tr><td><a href="#docRevision">CH-2026-001284</a></td><td>Mariana Ríos</td><td>Certificado de notas</td><td>78%</td><td><span class="status s-amber">Revisión manual</span></td></tr>
+  <tr><td>CH-2026-001290</td><td>Juan Pérez</td><td>Documento de identidad</td><td>81%</td><td><span class="status s-amber">Revisión manual</span></td></tr>
+</table></div></div></div>
+<div class="panel" id="docRevision"><div class="panel-h"><h3 style="margin:0">Validación del documento</h3><span class="status s-amber">Confianza 78%</span></div><div class="panel-b split">
+  <div class="detail-box" style="min-height:240px;display:flex;align-items:center;justify-content:center;background:#F1F5F9;text-align:center">
+    <div class="muted">Vista previa ampliada del documento<br><span class="small">Certificado_Notas_CH-2026-001284.pdf</span><br><span class="small">Página 1 de 1</span></div>
+  </div>
+  <div>
+    <p class="small"><strong>Estudiante:</strong> Mariana Ríos · TI 1029384756</p>
+    <p class="small"><strong>Tipo:</strong> Certificado de notas</p>
+    <p class="small"><strong>Confianza OCR:</strong> 78% (por debajo del umbral de 85%)</p>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn btn-primary btn-sm" data-confirm="Confirmas que el documento es legible y válido. El estado del documento cambiará a Validado y se notificará al estudiante.">Aprobar validación</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-confirm="Se rechazará el documento y se solicitará al estudiante una nueva carga. El estudiante recibirá una notificación con el motivo.">Rechazar y solicitar nueva carga</button>
+    </div>
+    <p class="small muted" style="margin-top:12px">Un rechazo no elimina la postulación: habilita la corrección cuando las reglas lo permiten.</p>
+  </div>
+</div></div>
+</template>
+<template data-page="P50">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico · Administrador_Sistema</div><h1>Panel del administrador</h1><p class="muted">Supervisa la operación técnica: usuarios, integraciones, auditoría e incidentes. No evalúa postulaciones ni revisa documentos de estudiantes.</p></div></div>
+<div class="alert alert-info">Tu rol es técnico. Los datos personales identificables de estudiantes no se muestran aquí: el acceso identificable requiere una excepción registrada con justificación y vigencia (RN-19).</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Usuarios técnicos activos</div><div class="value">18</div><div class="meta">Gestores y administradores</div></div>
+  <div class="kpi"><div class="label">Integraciones activas</div><div class="value">2</div><div class="meta">SIMAT y ERP</div></div>
+  <div class="kpi"><div class="label">Incidentes abiertos</div><div class="value">1</div><div class="meta">Requiere seguimiento</div></div>
+  <div class="kpi"><div class="label">Disponibilidad</div><div class="value">99.8%</div><div class="meta">Últimos 30 días</div></div>
+</div>
+<div class="split">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Estado operativo</h3><a class="small" href="#/P56">Ver interoperabilidad</a></div><div class="panel-b"><div class="table-wrap"><table class="table">
+    <tr><th>Componente</th><th>Estado</th><th>Detalle</th></tr>
+    <tr><td>SIMAT</td><td><span class="status s-green">Operativo</span></td><td>Última sincronización: 12/06/2026 08:30</td></tr>
+    <tr><td>ERP institucional</td><td><span class="status s-amber">Con latencia</span></td><td>Reintento programado</td></tr>
+    <tr><td>Auditoría</td><td><span class="status s-green">Operativa</span></td><td>Registro append-only activo</td></tr>
+  </table></div></div></div>
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Qué puedes hacer</h3></div><div class="panel-b" style="display:grid;gap:8px">
+    <a class="btn btn-secondary" href="#/P51">Gestionar usuarios técnicos</a>
+    <a class="btn btn-secondary" href="#/P60">Activar instituciones</a>
+    <a class="btn btn-secondary" href="#/P57">Consultar auditoría</a>
+    <a class="btn btn-secondary" href="#/P61">Gestionar incidentes</a>
+    <div class="divider" style="margin:6px 0"></div>
+    <p class="small muted" style="margin:0">Fuera de tu alcance: cambiar estados de postulación, revisar documentos de estudiantes o aprobar datos personales. Esas funciones son del Gestor_Academico.</p>
+  </div></div>
+</div>
+</template>
+<template data-page="P51">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Gestión de usuarios</h1><p class="muted">Administra cuentas de Gestor_Academico y Administrador_Sistema. Los perfiles de estudiantes no se gestionan desde aquí.</p></div></div>
+<div class="panel"><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Usuario</th><th>Rol</th><th>Institución</th><th>Estado</th><th>MFA</th><th>Acción</th></tr>
+  <tr><td>andrea.leon@central.edu.co</td><td>Gestor_Academico</td><td>Institución Educativa Central</td><td><span class="status s-green">Activo</span></td><td>Habilitado</td>
+    <td><button type="button" class="btn btn-secondary btn-sm" data-confirm="Se enviará un restablecimiento de MFA a la cuenta andrea.leon@central.edu.co. La cuenta deberá configurar el segundo factor de nuevo.">Restablecer MFA</button></td></tr>
+  <tr><td>camilo.torres@charont.edu.co</td><td>Administrador_Sistema</td><td>CHARONT</td><td><span class="status s-green">Activo</span></td><td>Habilitado</td>
+    <td><button type="button" class="btn btn-secondary btn-sm" data-toast="La cuenta no puede desactivarse a sí misma." data-toast-kind="info">Desactivar</button></td></tr>
+  <tr><td>gestor.oriente@colegio.edu.co</td><td>Gestor_Academico</td><td>Colegio Distrital Oriente</td><td><span class="status s-gray">Inactivo</span></td><td>Pendiente</td>
+    <td><button type="button" class="btn btn-secondary btn-sm" data-confirm="Se activará la cuenta gestor.oriente@colegio.edu.co. Quedará habilitada para iniciar sesión con MFA.">Activar</button></td></tr>
+</table></div></div></div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Crear cuenta institucional</h3></div><div class="panel-b">
+  <form data-validate data-success="Cuenta creada. Se envió la invitación para configurar la contraseña y el MFA." novalidate>
+    <div class="form-grid">
+      <div class="form-group"><label for="cCorreo">Correo institucional</label><input id="cCorreo" name="correo" type="email" required placeholder="usuario@institucion.edu.co"></div>
+      <div class="form-group"><label for="cRol">Rol</label><select id="cRol" name="rol" required><option selected>Gestor_Academico</option><option>Administrador_Sistema</option></select></div>
+      <div class="form-group"><label for="cInstitucion">Institución asociada</label><select id="cInstitucion" name="institucion" required><option selected>Institución Educativa Central</option><option>Colegio Distrital Oriente</option><option>CHARONT (solo administradores)</option></select></div>
+      <div class="form-group"><label for="cNombres">Nombres completos</label><input id="cNombres" name="nombres" required placeholder="Nombre y apellidos"></div>
+    </div>
+    <div class="helper" style="margin-top:8px">El Gestor_Academico debe quedar asociado a una institución. El MFA es obligatorio para ambos roles.</div>
+    <div class="actions" style="margin-top:12px"><button type="submit" class="btn btn-primary">Crear cuenta</button><a class="btn btn-secondary" href="#/P50">Volver al panel</a></div>
+  </form>
+</div></div>
+</template>
+<template data-page="P52">
+<div class="page-head"><div><div class="eyebrow">Acceso diferenciado por rol</div><h1>Búsqueda de estudiantes y postulaciones</h1><p class="muted">El alcance de la información depende del rol con el que se inició sesión.</p></div></div>
+<div class="panel"><div class="panel-b">
+  <div class="toolbar">
+    <input class="search" id="buscarEst" placeholder="Radicado, documento o criterio permitido" data-filter-table="#tablaEst" data-filter-count="#contadorEst" aria-label="Buscar estudiante o postulación">
+    <button type="button" class="btn btn-primary btn-sm" data-toast="Búsqueda ejecutada con los criterios permitidos para tu rol.">Buscar</button>
+  </div>
+  <p class="small muted" style="margin:10px 0 0" id="contadorEst">1 resultado(s)</p>
+</div></div>
+
+<div id="vistaGestor">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Resultados · Gestor_Academico</h3><span class="badge badge-blue">Solo estudiantes con postulación a tu institución</span></div><div class="panel-b">
+    <div class="table-wrap"><table class="table" id="tablaEst">
+      <tr><th>Radicado</th><th>Estudiante</th><th>Documento</th><th>Postulación</th><th>Estado</th></tr>
+      <tr><td>CH-2026-001284</td><td>Mariana Ríos</td><td>TI 1029384756</td><td>Desarrollo de Software · 2026-2</td><td><span class="status s-blue">En revisión</span></td></tr>
+    </table></div>
+    <p class="small muted" style="margin-top:10px">Puedes ver los datos y documentos necesarios para evaluar la postulación. Otros estudiantes de la institución no aparecen si no tienen postulación activa.</p>
+  </div></div>
+</div>
+
+<div id="vistaAdmin" hidden>
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Resultados · Administrador_Sistema</h3><span class="badge badge-gray">Datos seudonimizados</span></div><div class="panel-b">
+    <div class="table-wrap"><table class="table">
+      <tr><th>Identificador</th><th>Titular</th><th>Documento</th><th>Postulación</th><th>Estado</th></tr>
+      <tr><td>INS-2026-04F2</td><td>Estudiante A7C3</td><td>••••••4756</td><td>Oferta 2026-2-011</td><td><span class="status s-blue">En revisión</span></td></tr>
+    </table></div>
+    <div class="alert alert-info" style="margin-top:12px">Para ver datos identificables necesitas una excepción registrada (RN-19) con justificación y vigencia. La excepción queda registrada en auditoría.</div>
+    <button type="button" class="btn btn-secondary btn-sm" data-confirm="Se registrará una solicitud de excepción de acceso a datos identificables. Debes indicar justificación y vigencia, y quedará en auditoría.">Solicitar excepción de acceso</button>
+  </div></div>
+</div>
+</template>
+<template data-page="P56">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Interoperabilidad</h1><p class="muted">Estado de las conexiones con SIMAT (archivos planos) y ERPs (API REST), historial de sincronizaciones y conflictos offline pendientes.</p></div>
+<button type="button" class="btn btn-primary" data-confirm="Se iniciará un reintento de sincronización con las integraciones disponibles. Los conflictos se resolverán según las reglas definidas.">Reintentar sincronización</button></div>
+<div class="grid-2">
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Conexiones</h3></div><div class="panel-b"><div class="table-wrap"><table class="table">
+    <tr><th>Sistema</th><th>Tipo</th><th>Estado</th><th>Última sincronización</th></tr>
+    <tr><td>SIMAT</td><td>Archivo plano</td><td><span class="status s-green">Operativo</span></td><td>12/06/2026 08:30</td></tr>
+    <tr><td>ERP institucional</td><td>API REST</td><td><span class="status s-amber">Latencia</span></td><td>12/06/2026 08:12</td></tr>
+  </table></div></div></div>
+  <div class="panel"><div class="panel-h"><h3 style="margin:0">Historial de sincronizaciones</h3></div><div class="panel-b"><div class="timeline">
+    <div class="t-item"><strong>SIMAT · exitosa</strong><div class="small muted">12/06/2026 08:30 · 1.248 registros procesados.</div></div>
+    <div class="t-item"><strong>ERP · con advertencias</strong><div class="small muted">12/06/2026 08:12 · 3 registros rechazados por formato.</div></div>
+    <div class="t-item"><strong>SIMAT · exitosa</strong><div class="small muted">11/06/2026 08:31 · 1.240 registros procesados.</div></div>
+  </div></div></div>
+</div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Conflictos offline pendientes</h3><span class="status s-amber">1 pendiente</span></div><div class="panel-b">
+  <div class="detail-box" style="margin-bottom:10px"><strong>Postulación CH-2026-001199</strong>
+    <div class="small muted">Se detectaron dos versiones tras la sincronización. El sistema conserva ambas y notifica al estudiante para que elija cuál mantener (RF-49).</div>
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn btn-secondary btn-sm" data-confirm="Se enviará nuevamente la notificación al estudiante para que resuelva el conflicto entre las dos versiones conservadas.">Reenviar notificación</button></div>
+  </div>
+  <p class="small muted" style="margin:0">Ninguna versión se descarta automáticamente: la decisión queda en el estudiante y se registra en auditoría.</p>
+</div></div>
+</template>
+<template data-page="P57">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Auditoría del sistema</h1><p class="muted">Eventos inmutables (append-only): creación, modificación, cambios de estado y accesos excepcionales.</p></div>
+<div class="actions"><button type="button" class="btn btn-secondary" data-export="csv" data-export-table="#tablaAuditoria">Exportar CSV</button><button type="button" class="btn btn-primary" data-export="pdf">Imprimir reporte</button></div></div>
+<div class="panel"><div class="panel-b"><div class="toolbar">
+  <input class="search" id="buscarAudit" placeholder="Buscar por usuario, evento o entidad" data-filter-table="#tablaAuditoria" data-filter-count="#contadorAudit" aria-label="Buscar en auditoría">
+  <select aria-label="Tipo de evento"><option>Todos los tipos</option><option>Cambio de estado</option><option>Acceso excepcional</option><option>Creación</option></select>
+  <input type="date" value="2026-06-12" aria-label="Fecha">
+  <span class="small muted" id="contadorAudit">3 resultado(s)</span>
+</div></div></div>
+<div class="panel"><div class="panel-b"><div class="table-wrap"><table class="table" id="tablaAuditoria">
+  <tr><th>Fecha y hora</th><th>Usuario</th><th>Tipo</th><th>Entidad</th><th>Resultado</th></tr>
+  <tr><td>12/06/2026 14:10</td><td>andrea.leon</td><td>Cambio de estado</td><td>Inscripción CH-2026-001284</td><td><span class="status s-green">Registrado</span></td></tr>
+  <tr><td>12/06/2026 13:55</td><td>camilo.torres</td><td>Acceso excepcional</td><td>Excepción de datos</td><td><span class="status s-blue">Aprobado</span></td></tr>
+  <tr><td>12/06/2026 09:42</td><td>mariana.rios</td><td>Creación</td><td>Postulación CH-2026-001284</td><td><span class="status s-green">Registrado</span></td></tr>
+</table></div>
+<p class="small muted" style="margin-top:10px">Los eventos no se editan ni se eliminan. Cualquier corrección se registra como un nuevo evento.</p>
+</div></div>
+</template>
+<template data-page="P58">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Reportes globales técnicos</h1><p class="muted">Métricas de uso, disponibilidad e incidentes de red y seguridad. No incluye reportes académicos ni datos personales de estudiantes.</p></div>
+<div class="actions"><button type="button" class="btn btn-secondary" data-export="csv" data-export-table="#tablaTecnica">Exportar CSV</button><button type="button" class="btn btn-primary" data-export="pdf">Imprimir</button></div></div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Disponibilidad</div><div class="value">99.8%</div><div class="meta">Últimos 30 días</div></div>
+  <div class="kpi"><div class="label">Sesiones técnicas</div><div class="value">412</div><div class="meta">Gestores y administradores</div></div>
+  <div class="kpi"><div class="label">Incidentes de red</div><div class="value">2</div><div class="meta">Resueltos</div></div>
+  <div class="kpi"><div class="label">Incidentes de seguridad</div><div class="value">1</div><div class="meta">Abierto</div></div>
+</div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Detalle técnico</h3></div><div class="panel-b"><div class="table-wrap"><table class="table" id="tablaTecnica">
+  <tr><th>Indicador</th><th>Valor</th><th>Periodo</th><th>Observación</th></tr>
+  <tr><td>Tiempo de respuesta promedio</td><td>420 ms</td><td>Junio 2026</td><td>Dentro del umbral esperado</td></tr>
+  <tr><td>Errores de integración</td><td>3</td><td>Junio 2026</td><td>ERP con latencia intermitente</td></tr>
+  <tr><td>Eventos de auditoría</td><td>1.248</td><td>Junio 2026</td><td>Registro append-only activo</td></tr>
+  <tr><td>Accesos excepcionales</td><td>1</td><td>Junio 2026</td><td>Con justificación y vigencia registradas</td></tr>
+</table></div></div></div>
+</template>
+<template data-page="P59">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Roles y permisos</h1><p class="muted">Matriz oficial de los tres roles. Los ajustes permitidos son técnicos; nunca modifican reglas académicas ni de negocio.</p></div></div>
+<div class="panel"><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Capacidad</th><th>Estudiante</th><th>Gestor_Academico</th><th>Administrador_Sistema</th></tr>
+  <tr><td>Autorregistrarse y gestionar el perfil propio</td><td><span class="status s-green">Permitido</span></td><td><span class="status s-gray">No aplica</span></td><td><span class="status s-gray">No aplica</span></td></tr>
+  <tr><td>Postularse a ofertas</td><td><span class="status s-green">Permitido</span></td><td><span class="status s-gray">No aplica</span></td><td><span class="status s-red">No</span></td></tr>
+  <tr><td>Gestionar ofertas, periodos y cupos</td><td><span class="status s-red">No</span></td><td><span class="status s-green">Permitido</span></td><td><span class="status s-red">No</span></td></tr>
+  <tr><td>Evaluar postulaciones y cambiar estados</td><td><span class="status s-red">No</span></td><td><span class="status s-green">Permitido</span></td><td><span class="status s-red">No</span></td></tr>
+  <tr><td>Revisar documentos OCR manualmente</td><td><span class="status s-red">No</span></td><td><span class="status s-green">Permitido</span></td><td><span class="status s-red">No</span></td></tr>
+  <tr><td>Crear cuentas de Gestor y Administrador</td><td><span class="status s-red">No</span></td><td><span class="status s-red">No</span></td><td><span class="status s-green">Permitido</span></td></tr>
+  <tr><td>Activar instituciones</td><td><span class="status s-red">No</span></td><td><span class="status s-red">No</span></td><td><span class="status s-green">Permitido</span></td></tr>
+  <tr><td>Ver auditoría e integraciones</td><td><span class="status s-red">No</span></td><td><span class="status s-red">No</span></td><td><span class="status s-green">Permitido</span></td></tr>
+  <tr><td>Acceder a datos identificables de estudiantes</td><td><span class="status s-gray">Solo los propios</span></td><td><span class="status s-amber">Solo su institución</span></td><td><span class="status s-amber">Solo con excepción RN-19</span></td></tr>
+</table></div>
+<div class="alert alert-info" style="margin-top:12px">El Administrador_Sistema no evalúa postulaciones, no revisa documentos de estudiantes y no aprueba cambios de datos personales (RN-19).</div>
+</div></div>
+</template>
+<template data-page="P60">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Activación de instituciones</h1><p class="muted">Registra y verifica la existencia legal de una institución. Al aprobar, se activa la institución y la cuenta del Gestor_Academico asociado.</p></div></div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Solicitudes institucionales</h3></div><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>Institución</th><th>NIT / ID legal</th><th>Documentación</th><th>Estado</th><th>Acción</th></tr>
+  <tr><td>Institución Educativa Central</td><td>900123456-1</td><td>Completa</td><td><span class="status s-green">Activa</span></td><td><button type="button" class="btn btn-secondary btn-sm" data-toast="La institución ya se encuentra activa." data-toast-kind="info">Ver</button></td></tr>
+  <tr><td>Colegio Distrital Oriente</td><td>900654321-0</td><td>En revisión</td><td><span class="status s-amber">Pendiente</span></td><td><a class="btn btn-secondary btn-sm" href="#revisionInstitucion">Revisar</a></td></tr>
+</table></div></div></div>
+<div class="panel" id="revisionInstitucion"><div class="panel-h"><h3 style="margin:0">Revisión · Colegio Distrital Oriente</h3></div><div class="panel-b">
+  <form data-validate data-success="Institución activada y cuenta de Gestor_Academico asociada." novalidate>
+    <div class="form-grid">
+      <div class="form-group"><label for="iNombre">Institución</label><input id="iNombre" name="institucion" required value="Colegio Distrital Oriente"></div>
+      <div class="form-group"><label for="iNit">NIT / ID legal</label><input id="iNit" name="nit" required value="900654321-0"></div>
+      <div class="form-group"><label for="iGestor">Correo del Gestor_Academico</label><input id="iGestor" name="gestor" type="email" required value="gestor.oriente@colegio.edu.co"></div>
+      <div class="form-group"><label for="iDecision">Resultado de la verificación</label><select id="iDecision" name="decision" required><option selected>Activar institución</option><option>Rechazar con motivo</option></select></div>
+      <div class="form-group full"><label for="iObs">Motivo u observación</label><textarea id="iObs" name="obs" rows="3" data-watch="#iDecision" data-required-when="Rechazar con motivo">Documentación de existencia legal verificada. Se activa la cuenta del gestor asociado.</textarea><div class="helper">Obligatorio cuando se rechaza la solicitud.</div></div>
+    </div>
+    <div class="actions" style="margin-top:12px"><button type="submit" class="btn btn-primary">Confirmar decisión</button><a class="btn btn-secondary" href="#/P50">Volver al panel</a></div>
+  </form>
+</div></div>
+</template>
+<template data-page="P61">
+<div class="page-head"><div><div class="eyebrow">Perfil técnico</div><h1>Incidentes de seguridad</h1><p class="muted">Gestiona incidentes que afecten datos personales, con fecha límite de reporte ante la SIC y trazabilidad de estado.</p></div></div>
+<div class="panel"><div class="panel-h"><h3 style="margin:0">Incidentes registrados</h3></div><div class="panel-b"><div class="table-wrap"><table class="table">
+  <tr><th>ID</th><th>Fecha de detección</th><th>Alcance</th><th>Estado</th><th>Límite de reporte SIC</th></tr>
+  <tr><td><a href="#gestionIncidente">INC-2026-003</a></td><td>11/06/2026</td><td>Acceso no autorizado a cuenta técnica</td><td><span class="status s-amber">Abierto</span></td><td>13/06/2026</td></tr>
+  <tr><td>INC-2026-002</td><td>20/05/2026</td><td>Intentos de acceso fallidos masivos</td><td><span class="status s-green">Cerrado</span></td><td>22/05/2026</td></tr>
+</table></div></div></div>
+<div class="panel" id="gestionIncidente"><div class="panel-h"><h3 style="margin:0">Gestión del incidente</h3><span class="status s-amber">INC-2026-003</span></div><div class="panel-b">
+  <form data-validate data-success="Incidente actualizado. El cambio quedó registrado en auditoría." novalidate>
+    <div class="form-grid">
+      <div class="form-group"><label for="incId">ID del incidente</label><input id="incId" name="id" required value="INC-2026-003"></div>
+      <div class="form-group"><label for="incEstado">Estado</label><select id="incEstado" name="estado" required><option selected>Abierto</option><option>Reportado</option><option>Cerrado</option></select></div>
+      <div class="form-group"><label for="incDeteccion">Fecha de detección</label><input id="incDeteccion" name="deteccion" type="date" required value="2026-06-11"></div>
+      <div class="form-group"><label for="incLimite">Fecha límite de reporte SIC</label><input id="incLimite" name="limite" type="date" required value="2026-06-13"></div>
+      <div class="form-group full"><label for="incAlcance">Alcance y acciones tomadas</label><textarea id="incAlcance" name="alcance" rows="3" required>Se identificó acceso no autorizado a una cuenta técnica. Se revocaron credenciales, se activó MFA obligatorio y se registró el evento en auditoría.</textarea></div>
+    </div>
+    <div class="alert alert-info" style="margin-top:12px">El plazo de reporte ante la SIC debe cumplirse según la Ley 1581. Un cambio de estado no elimina el registro del incidente.</div>
+    <div class="actions" style="margin-top:12px"><button type="submit" class="btn btn-primary">Actualizar incidente</button><button type="button" class="btn btn-secondary" data-toast="Se registró un nuevo incidente en estado Abierto." data-toast-kind="info">Registrar nuevo incidente</button><a class="btn btn-ghost" href="#/P50">Volver al panel</a></div>
+  </form>
+</div></div>
+</template>
+<template data-page="INDEX">
+<div class="container" style="padding:32px 0 48px">
+  <div class="eyebrow">Prototipo funcional de alta fidelidad</div>
+  <h1 style="font-size:2.2rem">Índice de pantallas · CHARONT Vrs 5.1</h1>
+  <p class="lead">32 pantallas navegables construidas a partir del Mapa de Navegación Textual Vrs 5.1. Cada pantalla declara su propósito y sus acciones. No hay botones decorativos: toda acción navega, valida, confirma o se deshabilita con motivo.</p>
+  <div class="alert alert-info">Recorrido sugerido: entra por <a href="#/P03">Iniciar sesión</a> y usa las cuentas de prueba que aparecen en esa pantalla. El rol lo determina la cuenta: Estudiante entra directo a su panel; Gestor_Academico y Administrador_Sistema pasan por verificación multifactor.</div>
+  <section class="panel"><div class="panel-h"><h2 style="margin:0;font-size:1.15rem">1. Acceso y cuenta</h2><span class="badge badge-gray">8 pantallas</span></div><div class="panel-b"><ul class="page-list"><li><a href="#/P01"><strong>P01 · Landing / Bienvenida</strong></a><div class="small muted">Presentación, módulos y roles</div></li><li><a href="#/P02"><strong>P02 · Registro de estudiante</strong></a><div class="small muted">Único registro público</div></li><li><a href="#/P02B"><strong>P02B · Verificación de correo</strong></a><div class="small muted">Código de 6 dígitos</div></li><li><a href="#/P03"><strong>P03 · Inicio de sesión</strong></a><div class="small muted">Una entrada, tres roles</div></li><li><a href="#/P03B"><strong>P03B · Verificación multifactor</strong></a><div class="small muted">Gestor y Administrador</div></li><li><a href="#/P04"><strong>P04 · Recuperar contraseña</strong></a><div class="small muted">Envío de código</div></li><li><a href="#/P04B"><strong>P04B · Nueva contraseña</strong></a><div class="small muted">Código + nueva clave</div></li><li><a href="#/P99"><strong>P99 · Accesibilidad</strong></a><div class="small muted">Preferencias globales</div></li></ul></div></section><section class="panel"><div class="panel-h"><h2 style="margin:0;font-size:1.15rem">2. Módulo Estudiante</h2><span class="badge badge-gray">8 pantallas</span></div><div class="panel-b"><ul class="page-list"><li><a href="#/P10"><strong>P10 · Panel del estudiante</strong></a><div class="small muted">Estado del periodo y notificaciones</div></li><li><a href="#/P15"><strong>P15 · Buscar ofertas</strong></a><div class="small muted">Filtro local de ofertas</div></li><li><a href="#/P15B"><strong>P15B · Detalle de oferta</strong></a><div class="small muted">Requisitos y documentos</div></li><li><a href="#/P11"><strong>P11 · Nueva postulación</strong></a><div class="small muted">Cinco pasos validados</div></li><li><a href="#/P11B"><strong>P11B · Confirmación de envío</strong></a><div class="small muted">Radicado y resumen</div></li><li><a href="#/P12"><strong>P12 · Mi perfil</strong></a><div class="small muted">Datos, documentos, derechos</div></li><li><a href="#/P13"><strong>P13 · Mis postulaciones</strong></a><div class="small muted">Historial y detalle</div></li><li><a href="#/P14"><strong>P14 · Centro de ayuda</strong></a><div class="small muted">FAQ y soporte</div></li></ul></div></section><section class="panel"><div class="panel-h"><h2 style="margin:0;font-size:1.15rem">3. Módulo Gestor_Academico</h2><span class="badge badge-gray">7 pantallas</span></div><div class="panel-b"><ul class="page-list"><li><a href="#/P30"><strong>P30 · Panel del gestor</strong></a><div class="small muted">Indicadores de la institución</div></li><li><a href="#/P31"><strong>P31 · Ofertas y cupos</strong></a><div class="small muted">Crear y editar ofertas</div></li><li><a href="#/P32"><strong>P32 · Periodos</strong></a><div class="small muted">Fechas de inscripción</div></li><li><a href="#/P33"><strong>P33 · Bandeja</strong></a><div class="small muted">Evaluar y cambiar estado</div></li><li><a href="#/P33B"><strong>P33B · Confirmación de acción</strong></a><div class="small muted">Resultado y notificación</div></li><li><a href="#/P34"><strong>P34 · Reportes</strong></a><div class="small muted">Indicadores y exportación</div></li><li><a href="#/P35"><strong>P35 · Revisión OCR</strong></a><div class="small muted">Documentos con baja confianza</div></li></ul></div></section><section class="panel"><div class="panel-h"><h2 style="margin:0;font-size:1.15rem">4. Módulo Administrador_Sistema (perfil técnico)</h2><span class="badge badge-gray">9 pantallas</span></div><div class="panel-b"><ul class="page-list"><li><a href="#/P50"><strong>P50 · Panel del administrador</strong></a><div class="small muted">Operación técnica</div></li><li><a href="#/P51"><strong>P51 · Gestión de usuarios</strong></a><div class="small muted">Cuentas institucionales</div></li><li><a href="#/P60"><strong>P60 · Activación de instituciones</strong></a><div class="small muted">Verificación legal</div></li><li><a href="#/P56"><strong>P56 · Interoperabilidad</strong></a><div class="small muted">SIMAT, ERP y conflictos</div></li><li><a href="#/P57"><strong>P57 · Auditoría</strong></a><div class="small muted">Eventos append-only</div></li><li><a href="#/P58"><strong>P58 · Reportes técnicos</strong></a><div class="small muted">Disponibilidad e incidentes</div></li><li><a href="#/P59"><strong>P59 · Roles y permisos</strong></a><div class="small muted">Matriz oficial</div></li><li><a href="#/P52"><strong>P52 · Consulta seudonimizada</strong></a><div class="small muted">Acceso diferenciado por rol</div></li><li><a href="#/P61"><strong>P61 · Incidentes</strong></a><div class="small muted">Gestión y plazo SIC</div></li></ul></div></section>
+  <p class="small muted">Total: 32 pantallas del mapa + índice + ficha de uso. Fuente documental: Documento en bruto Vrs 5.1, Mapa de Navegación Textual Vrs 5.1, Diccionario de Datos y DMR.</p>
+</div>
+</template>
+<template data-page="FICHA">
+<div class="eyebrow">Guía rápida</div><h1 style="font-size:2rem">Cómo abrir y recorrer el prototipo</h1>
+  <p class="lead">Todo el prototipo es <strong>un único archivo HTML autocontenido</strong>: estilos, scripts y las 32 pantallas del mapa 5.1 viajan dentro del mismo documento. No hay archivos sueltos ni carpetas de recursos.</p>
+  <div class="grid-2">
+    <div class="card card-pad"><h2 style="font-size:1.1rem">Opción A · Doble clic</h2>
+      <ol class="small" style="line-height:1.9;padding-left:18px">
+        <li>Abre <code>Prototipo_CHARONT_Vrs5.1.html</code>.</li>
+        <li>Se carga el índice de pantallas.</li>
+        <li>Elige una pantalla o inicia sesión.</li>
+      </ol>
+      <p class="small muted">Funciona sin servidor ni conexión (la tipografía Inter se carga de Google Fonts; sin internet se usa la fuente del sistema).</p>
+    </div>
+    <div class="card card-pad"><h2 style="font-size:1.1rem">Opción B · Servidor local (opcional)</h2>
+      <ol class="small" style="line-height:1.9;padding-left:18px">
+        <li>Abre una terminal en la carpeta del archivo.</li>
+        <li>Ejecuta <code>python -m http.server 8000</code>.</li>
+        <li>Visita <code>http://localhost:8000/Prototipo_CHARONT_Vrs5.1.html</code>.</li>
+      </ol>
+      <p class="small muted">Ventaja: la exportación CSV y la impresión se comportan igual que en un sitio publicado.</p>
+    </div>
+  </div>
+  <div class="card card-pad" style="margin-top:16px">
+    <h2 style="font-size:1.1rem">Navegación interna</h2>
+    <p class="small muted">Cada pantalla tiene su ruta en la barra de direcciones: <code>#/P03</code>, <code>#/P10</code>, <code>#/P33</code>. Puedes marcarla como favorita o recargar sin perder la pantalla. El botón Atrás del navegador funciona entre pantallas.</p>
+  </div>
+  <div class="card card-pad" style="margin-top:16px">
+    <h2 style="font-size:1.1rem">Recorrido de prueba por rol</h2>
+    <div class="table-wrap"><table class="table">
+      <tr><th>Rol</th><th>Cómo entrar</th><th>Qué debe ver</th></tr>
+      <tr><td>Estudiante</td><td><a href="#/P03">P03</a> con la cuenta mariana.rios@correo.edu.co</td><td>Panel P10 con postulaciones y ofertas</td></tr>
+      <tr><td>Gestor_Academico</td><td><a href="#/P03">P03</a> con la cuenta andrea.leon@central.edu.co</td><td>P03B (MFA) y luego panel P30</td></tr>
+      <tr><td>Administrador_Sistema</td><td><a href="#/P03">P03</a> con la cuenta camilo.torres@charont.edu.co</td><td>P03B (MFA) y luego panel P50 técnico</td></tr>
+    </table></div>
+    <p class="small muted" style="margin-top:10px">En P52 el contenido cambia según el rol: el gestor ve datos de su institución; el administrador ve datos seudonimizados.</p>
+  </div>
+  <div class="card card-pad" style="margin-top:16px">
+    <h2 style="font-size:1.1rem">Qué ya funciona</h2>
+    <ul class="small" style="line-height:1.9">
+      <li>Navegación completa entre las 32 pantallas y sus flujos documentados.</li>
+      <li>Acceso por credenciales: el rol no se elige, lo determina la cuenta.</li>
+      <li>Validación de formularios con mensajes junto al campo.</li>
+      <li>Confirmaciones y avisos de resultado (modal y aviso flotante).</li>
+      <li>Búsqueda y filtrado local en tablas y ofertas.</li>
+      <li>Exportación CSV y vista de impresión/PDF del navegador.</li>
+      <li>Acciones no disponibles deshabilitadas con motivo explicado.</li>
+    </ul>
+    <p class="small muted">El prototipo no está conectado a un backend: no ejecuta transacciones reales ni persiste cambios entre sesiones.</p>
+  </div>
+  <div class="actions" style="margin-top:18px"><a class="btn btn-primary" href="#/INDEX">Ir al índice de pantallas</a><a class="btn btn-secondary" href="#/P01">Abrir la landing</a></div>
+</template>
+<script>
+/* CHARONT Vrs 5.1 — capa de interacción del prototipo (frontend local, sin backend) */
+(function () {
+  'use strict';
+
+  var ROLE_KEY = 'charont_role';
+  var ROLE_LABEL = { est: 'Estudiante', gest: 'Gestor_Academico', admin: 'Administrador_Sistema' };
+
+  /* ---------- infraestructura de UI: toast + modal ---------- */
+  function ensureUI() {
+    if (document.getElementById('ch-toast')) return;
+    var toast = document.createElement('div');
+    toast.id = 'ch-toast';
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+
+    var overlay = document.createElement('div');
+    overlay.id = 'ch-overlay';
+    overlay.className = 'modal-overlay';
+    overlay.setAttribute('hidden', '');
+    overlay.innerHTML =
+      '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ch-modal-title">' +
+        '<h3 id="ch-modal-title">Confirmar acción</h3>' +
+        '<p id="ch-modal-msg"></p>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn btn-secondary" data-modal-cancel>Cancelar</button>' +
+          '<button type="button" class="btn btn-primary" data-modal-ok>Confirmar</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(toast);
+    document.body.appendChild(overlay);
+  }
+
+  var toastTimer = null;
+  function toast(message, kind) {
+    ensureUI();
+    var el = document.getElementById('ch-toast');
+    el.textContent = message;
+    el.className = 'toast toast-' + (kind || 'success');
+    el.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 4200);
+  }
+
+  var pending = null;
+  function confirmAction(message, onAccept) {
+    ensureUI();
+    var overlay = document.getElementById('ch-overlay');
+    document.getElementById('ch-modal-msg').textContent = message;
+    overlay.removeAttribute('hidden');
+    pending = onAccept;
+    var ok = overlay.querySelector('[data-modal-ok]');
+    if (ok) ok.focus();
+  }
+  function closeModal() {
+    var overlay = document.getElementById('ch-overlay');
+    if (overlay) overlay.setAttribute('hidden', '');
+    pending = null;
+  }
+
+  /* ---------- validación de formularios ---------- */
+  function fieldError(field, message) {
+    var holder = field.closest('.form-group') || field.parentNode;
+    var box = holder.querySelector('.field-error');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'field-error';
+      holder.appendChild(box);
+    }
+    box.textContent = message;
+    field.classList.add('is-invalid');
+    field.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(field) {
+    var holder = field.closest('.form-group') || field.parentNode;
+    var box = holder.querySelector('.field-error');
+    if (box) box.textContent = '';
+    field.classList.remove('is-invalid');
+    field.removeAttribute('aria-invalid');
+  }
+
+  function validate(form) {
+    var ok = true;
+    var first = null;
+    var fields = form.querySelectorAll('input, select, textarea');
+    Array.prototype.forEach.call(fields, function (f) {
+      if (f.type === 'hidden' || f.disabled) return;
+      clearError(f);
+      var label = (f.dataset.label || (f.labels && f.labels[0] && f.labels[0].textContent) || 'Este campo').trim();
+      var value = (f.value || '').trim();
+
+      if (f.type === 'checkbox' && f.required && !f.checked) {
+        fieldError(f, 'Debes aceptar ' + label + '.');
+        ok = false; first = first || f; return;
+      }
+      if (f.required && !value) {
+        fieldError(f, 'Completa ' + label + '.');
+        ok = false; first = first || f; return;
+      }
+      if (value && f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(value)) {
+        fieldError(f, 'Ingresa un correo electrónico válido.');
+        ok = false; first = first || f; return;
+      }
+      if (value && f.dataset.match) {
+        var other = document.querySelector(f.dataset.match);
+        if (other && other.value !== value) {
+          fieldError(f, 'Las contraseñas no coinciden.');
+          ok = false; first = first || f; return;
+        }
+      }
+      if (value && f.dataset.minlength && value.length < Number(f.dataset.minlength)) {
+        fieldError(f, 'Debe tener al menos ' + f.dataset.minlength + ' caracteres.');
+        ok = false; first = first || f; return;
+      }
+      if (value && f.hasAttribute('data-otp') && !/^\d{6}$/.test(value)) {
+        fieldError(f, 'El código debe tener 6 dígitos.');
+        ok = false; first = first || f; return;
+      }
+      if (f.dataset.requiredWhen) {
+        var watch = document.querySelector(f.dataset.watch || '');
+        if (watch && watch.value === f.dataset.requiredWhen && !value) {
+          fieldError(f, 'Este campo es obligatorio cuando el estado es ' + f.dataset.requiredWhen + '.');
+          ok = false; first = first || f;
+        }
+      }
+    });
+    if (first) first.focus();
+    return ok;
+  }
+
+  /* ---------- login: el rol se resuelve con las credenciales ---------- */
+  var DEMO_ACCOUNTS = {
+    'mariana.rios@correo.edu.co': { role: 'est', pass: 'ContrasenaSegura1' },
+    'andrea.leon@central.edu.co': { role: 'gest', pass: 'GestorCentral2026' },
+    'camilo.torres@charont.edu.co': { role: 'admin', pass: 'AdminCharont2026' }
+  };
+
+  function handleLogin(form) {
+    if (!validate(form)) return;
+    var email = (document.getElementById('correoLogin').value || '').trim().toLowerCase();
+    var pass = document.getElementById('claveLogin').value || '';
+    var err = document.getElementById('loginError');
+    var account = DEMO_ACCOUNTS[email];
+    if (!account || account.pass !== pass) {
+      if (err) { err.hidden = false; err.focus(); }
+      toast('Las credenciales no son válidas.', 'error');
+      return;
+    }
+    if (err) err.hidden = true;
+    try { sessionStorage.setItem(ROLE_KEY, account.role); } catch (e) {}
+    if (account.role === 'est') {
+      navigate('P10');
+    } else {
+      navigate('P03B', 'rol=' + encodeURIComponent(account.role));
+    }
+  }
+
+  function handleMfa(form) {
+    if (!validate(form)) return;
+    var role = routeQuery('rol');
+    if (!role) { try { role = sessionStorage.getItem(ROLE_KEY); } catch (e) {} }
+    role = role === 'admin' ? 'admin' : (role === 'gest' ? 'gest' : 'gest');
+    navigate(role === 'admin' ? 'P50' : 'P30');
+  }
+
+  /* ---------- exportación local ---------- */
+  function exportCsv(table) {
+    if (!table) return;
+    var rows = [];
+    Array.prototype.forEach.call(table.querySelectorAll('tr'), function (tr) {
+      var cells = Array.prototype.map.call(tr.querySelectorAll('th,td'), function (c) {
+        return '"' + (c.innerText || '').replace(/"/g, '""').replace(/\s+/g, ' ').trim() + '"';
+      });
+      if (cells.length) rows.push(cells.join(';'));
+    });
+    var blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'CHARONT_reporte.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Reporte CSV generado con los datos visibles.');
+  }
+
+  /* ---------- búsqueda/filtro local de tablas ---------- */
+  function filterTable(input, table) {
+    if (!input || !table) return 0;
+    var q = (input.value || '').toLowerCase().trim();
+    var shown = 0;
+    Array.prototype.forEach.call(table.querySelectorAll('tbody tr, tr'), function (tr) {
+      if (tr.querySelector('th')) return;
+      var text = (tr.innerText || '').toLowerCase();
+      var match = !q || text.indexOf(q) !== -1;
+      tr.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    return shown;
+  }
+
+  /* ---------- arranque ---------- */
+  function boot() {
+    ensureUI();
+
+    // modal
+    var overlay = document.getElementById('ch-overlay');
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay || e.target.hasAttribute('data-modal-cancel')) closeModal();
+      if (e.target.hasAttribute('data-modal-ok')) {
+        var cb = pending; closeModal();
+        if (cb) cb();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // acciones declarativas
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-toast],[data-confirm],[data-disabled-reason],[data-export],[data-filter-scope]');
+      if (!el) return;
+
+      if (el.dataset.disabledReason) {
+        e.preventDefault();
+        toast(el.dataset.disabledReason, 'info');
+        return;
+      }
+      if (el.dataset.confirm) {
+        e.preventDefault();
+        var target = el.dataset.target;
+        var msg = el.dataset.confirm;
+        confirmAction(msg, function () {
+          if (target) { navigate(target); return; }
+          toast(el.dataset.success || 'Acción registrada correctamente.');
+        });
+        return;
+      }
+      if (el.dataset.export) {
+        e.preventDefault();
+        var table = el.dataset.exportTable ? document.querySelector(el.dataset.exportTable) : null;
+        if (el.dataset.export === 'csv') exportCsv(table);
+        else window.print();
+        return;
+      }
+      if (el.dataset.toast) {
+        e.preventDefault();
+        toast(el.dataset.toast, el.dataset.toastKind || 'success');
+      }
+    });
+
+    // filtros de tabla y de tarjetas
+    document.addEventListener('input', function (e) {
+      var input = e.target.closest('[data-filter-table]');
+      if (input) {
+        var table = document.querySelector(input.dataset.filterTable);
+        var n = filterTable(input, table);
+        var out = document.querySelector(input.dataset.filterCount || '');
+        if (out) out.textContent = n + ' resultado(s)';
+        return;
+      }
+      var cardsInput = e.target.closest('[data-filter-cards]');
+      if (cardsInput) {
+        var wrap = document.querySelector(cardsInput.dataset.filterCards);
+        if (!wrap) return;
+        var q = (cardsInput.value || '').toLowerCase().trim();
+        var visible = 0;
+        Array.prototype.forEach.call(wrap.children, function (child) {
+          var match = !q || (child.innerText || '').toLowerCase().indexOf(q) !== -1;
+          child.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        var counter = document.querySelector(cardsInput.dataset.filterCount || '');
+        if (counter) counter.textContent = visible + ' oferta(s) visible(s)';
+      }
+    });
+
+    // cuentas de demostración del prototipo: rellenan el formulario de acceso
+    document.addEventListener('click', function (e) {
+      var demo = e.target.closest('[data-demo-user]');
+      if (!demo) return;
+      e.preventDefault();
+      var u = document.getElementById('correoLogin');
+      var p = document.getElementById('claveLogin');
+      if (u && p) {
+        u.value = demo.dataset.demoUser;
+        p.value = demo.dataset.demoPass || '';
+        var err = document.getElementById('loginError');
+        if (err) err.hidden = true;
+        u.focus();
+        toast('Cuenta de prueba cargada. Pulsa “Ingresar”.', 'info');
+      }
+    });
+
+    // volver al origen
+    document.addEventListener('click', function (e) {
+      var back = e.target.closest('[data-back]');
+      if (!back) return;
+      e.preventDefault();
+      var go = function () {
+        if (history.length > 1) history.back();
+        else navigate(back.dataset.back || 'P01');
+      };
+      if (back.hasAttribute('data-toast')) setTimeout(go, 900);
+      else go();
+    });
+
+    // formularios (delegado: el contenido se inyecta por ruta)
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form || form.tagName !== 'FORM') return;
+      if (form.id === 'loginForm') { e.preventDefault(); handleLogin(form); return; }
+      if (form.id === 'mfaForm') { e.preventDefault(); handleMfa(form); return; }
+      if (!form.hasAttribute('data-validate')) return;
+      e.preventDefault();
+      if (!validate(form)) {
+        toast('Revisa los campos marcados antes de continuar.', 'error');
+        return;
+      }
+      var msg = form.dataset.success || 'Información guardada correctamente.';
+      var target = form.dataset.successTarget;
+      toast(msg);
+      if (target) setTimeout(function () { navigate(target); }, 700);
+    });
+
+    // deshabilitar visualmente acciones no disponibles
+    Array.prototype.forEach.call(document.querySelectorAll('[data-unavailable]'), function (el) {
+      el.classList.add('is-disabled');
+      el.setAttribute('aria-disabled', 'true');
+    });
+  }
+
+  window.CHARONT = { toast: toast, confirmAction: confirmAction, validate: validate, boot: boot };
+})();
+
+
+/* ---------- router de archivo único ---------- */
+var PAGES = {"P01": {"id": "P01", "title": "P01 - Landing / Bienvenida", "kind": "public", "role": "", "active": "home", "user": ""}, "P02": {"id": "P02", "title": "P02 - Registro de estudiante", "kind": "public", "role": "", "active": "", "user": ""}, "P02B": {"id": "P02B", "title": "P02B - Verificación de correo", "kind": "public", "role": "", "active": "", "user": ""}, "P03": {"id": "P03", "title": "P03 - Inicio de sesión", "kind": "public", "role": "", "active": "", "user": ""}, "P03B": {"id": "P03B", "title": "P03B - Verificación multifactor", "kind": "public", "role": "", "active": "", "user": ""}, "P04": {"id": "P04", "title": "P04 - Recuperar contraseña", "kind": "public", "role": "", "active": "", "user": ""}, "P04B": {"id": "P04B", "title": "P04B - Nueva contraseña", "kind": "public", "role": "", "active": "", "user": ""}, "P99": {"id": "P99", "title": "P99 - Accesibilidad", "kind": "public", "role": "", "active": "acc", "user": ""}, "P10": {"id": "P10", "title": "P10 - Panel Estudiante", "kind": "app", "role": "est", "active": "P10", "user": "Mariana Ríos · Estudiante"}, "P15": {"id": "P15", "title": "P15 - Buscar ofertas educativas", "kind": "app", "role": "est", "active": "P15", "user": "Mariana Ríos · Estudiante"}, "P15B": {"id": "P15B", "title": "P15B - Detalle de oferta educativa", "kind": "app", "role": "est", "active": "P15", "user": "Mariana Ríos · Estudiante"}, "P11": {"id": "P11", "title": "P11 - Nueva postulación", "kind": "app", "role": "est", "active": "P11", "user": "Mariana Ríos · Estudiante"}, "P11B": {"id": "P11B", "title": "P11B - Confirmación de envío", "kind": "app", "role": "est", "active": "P13", "user": "Mariana Ríos · Estudiante"}, "P12": {"id": "P12", "title": "P12 - Mi perfil", "kind": "app", "role": "est", "active": "P12", "user": "Mariana Ríos · Estudiante"}, "P13": {"id": "P13", "title": "P13 - Mis postulaciones", "kind": "app", "role": "est", "active": "P13", "user": "Mariana Ríos · Estudiante"}, "P14": {"id": "P14", "title": "P14 - Centro de ayuda", "kind": "app", "role": "est", "active": "P14", "user": "Mariana Ríos · Estudiante"}, "P30": {"id": "P30", "title": "P30 - Panel Gestor Académico", "kind": "app", "role": "gest", "active": "P30", "user": "Andrea León · Gestor_Academico"}, "P31": {"id": "P31", "title": "P31 - Gestión de ofertas y cupos", "kind": "app", "role": "gest", "active": "P31", "user": "Andrea León · Gestor_Academico"}, "P32": {"id": "P32", "title": "P32 - Gestión de periodos de inscripción", "kind": "app", "role": "gest", "active": "P32", "user": "Andrea León · Gestor_Academico"}, "P33": {"id": "P33", "title": "P33 - Bandeja de postulaciones", "kind": "app", "role": "gest", "active": "P33", "user": "Andrea León · Gestor_Academico"}, "P33B": {"id": "P33B", "title": "P33B - Confirmación de acción", "kind": "app", "role": "gest", "active": "P33", "user": "Andrea León · Gestor_Academico"}, "P34": {"id": "P34", "title": "P34 - Reportes de postulaciones", "kind": "app", "role": "gest", "active": "P34", "user": "Andrea León · Gestor_Academico"}, "P35": {"id": "P35", "title": "P35 - Revisión manual de documentos", "kind": "app", "role": "gest", "active": "P35", "user": "Andrea León · Gestor_Academico"}, "P50": {"id": "P50", "title": "P50 - Panel Administrador", "kind": "app", "role": "admin", "active": "P50", "user": "Camilo Torres · Administrador_Sistema"}, "P51": {"id": "P51", "title": "P51 - Gestión de usuarios", "kind": "app", "role": "admin", "active": "P51", "user": "Camilo Torres · Administrador_Sistema"}, "P52": {"id": "P52", "title": "P52 - Búsqueda de estudiantes / postulaciones", "kind": "app", "role": "admin", "active": "P52", "user": "Camilo Torres · Administrador_Sistema"}, "P56": {"id": "P56", "title": "P56 - Interoperabilidad", "kind": "app", "role": "admin", "active": "P56", "user": "Camilo Torres · Administrador_Sistema"}, "P57": {"id": "P57", "title": "P57 - Auditoría del sistema", "kind": "app", "role": "admin", "active": "P57", "user": "Camilo Torres · Administrador_Sistema"}, "P58": {"id": "P58", "title": "P58 - Reportes globales técnicos", "kind": "app", "role": "admin", "active": "P58", "user": "Camilo Torres · Administrador_Sistema"}, "P59": {"id": "P59", "title": "P59 - Roles y permisos", "kind": "app", "role": "admin", "active": "P59", "user": "Camilo Torres · Administrador_Sistema"}, "P60": {"id": "P60", "title": "P60 - Activación de instituciones", "kind": "app", "role": "admin", "active": "P60", "user": "Camilo Torres · Administrador_Sistema"}, "P61": {"id": "P61", "title": "P61 - Incidentes de seguridad", "kind": "app", "role": "admin", "active": "P61", "user": "Camilo Torres · Administrador_Sistema"}, "INDEX": {"id": "INDEX", "title": "Índice · CHARONT Vrs 5.1", "kind": "public", "role": "", "active": "", "user": ""}, "FICHA": {"id": "FICHA", "title": "Cómo abrir el prototipo · CHARONT", "kind": "public", "role": "", "active": "", "user": ""}};
+var SCRIPTS = {"P03B": "\n  (function () {\n    var rol = new URLSearchParams(location.search).get('rol');\n    if (!rol) { try { rol = sessionStorage.getItem('charont_role'); } catch (e) {} }\n    var el = document.getElementById('rolMfa');\n    if (el) el.textContent = rol === 'admin' ? 'Administrador_Sistema' : 'Gestor_Academico';\n  })();\n  ", "P15": "\ndocument.getElementById('limpiarFiltros').addEventListener('click',function(){\n  document.getElementById('busquedaOfertas').value='';\n  document.getElementById('busquedaOfertas').dispatchEvent(new Event('input'));\n});\n", "P52": "\n(function(){\n  var rol='est';\n  try{ rol=sessionStorage.getItem('charont_role')||'est'; }catch(e){}\n  if(rol==='admin'){\n    document.getElementById('vistaGestor').hidden=true;\n    document.getElementById('vistaAdmin').hidden=false;\n  }else if(rol==='gest'){\n    document.getElementById('vistaGestor').hidden=false;\n    document.getElementById('vistaAdmin').hidden=true;\n  }else{\n    document.getElementById('vistaGestor').hidden=true;\n    document.getElementById('vistaAdmin').hidden=true;\n    var aviso=document.createElement('div');\n    aviso.className='alert alert-error';\n    aviso.textContent='Este módulo no está disponible para el rol Estudiante.';\n    document.getElementById('vistaAdmin').parentNode.insertBefore(aviso, document.getElementById('vistaGestor'));\n  }\n})();\n"};
+
+function routeQuery(name) {
+  var raw = (location.hash || '').replace(/^#\//, '');
+  var q = raw.indexOf('?');
+  if (q === -1) return '';
+  return new URLSearchParams(raw.slice(q + 1)).get(name) || '';
+}
+
+function navigate(target, query) {
+  if (!target) return;
+  var t = String(target).replace(/^#?\/?/, '');
+  var base = t.split('?')[0].split('#')[0];
+  if (!PAGES[base]) return;
+  var qs = query !== undefined ? ('?' + query) : (t.indexOf('?') > -1 ? '?' + t.split('?')[1] : '');
+  location.hash = '#/' + base + qs;
+}
+
+function menuFor(role) {
+  var M = {
+    est: [['P10','Panel'],['P15','Buscar ofertas'],['P11','Nueva postulación'],['P13','Mis postulaciones'],['P12','Mi perfil'],['P14','Centro de ayuda']],
+    gest: [['P30','Panel'],['P31','Ofertas y cupos'],['P32','Periodos'],['P33','Bandeja de postulaciones'],['P35','Revisión OCR'],['P52','Buscar estudiante'],['P34','Reportes']],
+    admin: [['P50','Panel'],['P51','Usuarios'],['P60','Instituciones'],['P56','Interoperabilidad'],['P57','Auditoría'],['P58','Reportes globales'],['P59','Roles y permisos'],['P52','Consulta seudonimizada'],['P61','Incidentes']]
+  };
+  return M[role] || [];
+}
+
+function headerPublic(active) {
+  function a(id, text, key) {
+    return '<a href="#/' + id + '" class="' + (active === key ? 'active' : '') + '">' + text + '</a>';
+  }
+  return '<header class="topbar"><div class="container inner">' +
+    '<a class="brand" href="#/P01"><span class="brand-mark">C</span><span>CHARONT</span></a>' +
+    '<nav class="nav" aria-label="Navegación principal">' +
+      a('P01','Inicio','home') +
+      '<a href="#/P01#como-funciona">Cómo funciona</a>' +
+      a('P15','Ofertas educativas','ofertas') +
+      a('P14','Centro de ayuda','ayuda') +
+      a('P99','Accesibilidad','acc') +
+    '</nav>' +
+    '<div class="actions"><a class="btn btn-secondary" href="#/P03">Iniciar sesión</a><a class="btn btn-primary" href="#/P02">Registrarme</a></div>' +
+  '</div></header>';
+}
+
+function headerApp(role, user) {
+  var label = role === 'admin' ? 'Administrador_Sistema' : (role === 'gest' ? 'Gestor_Academico' : 'Estudiante');
+  return '<header class="app-top"><div class="app-top-inner">' +
+    '<a class="brand" href="#/P01"><span class="brand-mark">C</span><span>CHARONT</span></a>' +
+    '<div class="app-top-right"><span class="role-pill">' + label + '</span><span class="muted small">' + user + '</span>' +
+    '<a class="btn btn-secondary btn-sm" href="#/P01">Cerrar sesión</a></div>' +
+  '</div></header>';
+}
+
+function sidebar(role, active) {
+  var items = menuFor(role).map(function (it) {
+    return '<a class="side-link ' + (it[0] === active ? 'active' : '') + '" href="#/' + it[0] + '">' + it[1] + '</a>';
+  }).join('');
+  return '<div class="sidebar-inner"><div class="sidebar-title">Navegación</div>' + items +
+    '<div class="sidebar-note"><strong>Accesibilidad</strong><p class="small muted">Los ajustes aplican a todas las pantallas.</p>' +
+    '<a href="#/P99" class="small">Abrir accesibilidad</a></div></div>';
+}
+
+function render() {
+  var raw = (location.hash || '').replace(/^#\/?/, '');
+  var parts = raw.split('#');
+  var head = parts[0];
+  var anchor = parts[1] || '';
+  var id = head.split('?')[0] || 'INDEX';
+  if (!PAGES[id]) { id = 'INDEX'; head = 'INDEX'; }
+  var page = PAGES[id];
+
+  document.title = page.title + ' | CHARONT';
+
+  var tpl = document.querySelector('template[data-page="' + id + '"]');
+  var html = tpl ? tpl.innerHTML : '';
+
+  var header = document.getElementById('shellHeader');
+  var publicShell = document.getElementById('publicShell');
+  var appShell = document.getElementById('appShell');
+  var footer = document.getElementById('shellFooter');
+
+  if (page.kind === 'app') {
+    header.innerHTML = headerApp(page.role, page.user);
+    document.getElementById('appSidebar').innerHTML = sidebar(page.role, page.active);
+    document.getElementById('appView').innerHTML = html;
+    publicShell.hidden = true;
+    appShell.hidden = false;
+    footer.hidden = true;
+    document.body.classList.add('app');
+  } else {
+    header.innerHTML = headerPublic(page.active);
+    document.getElementById('publicView').innerHTML = html;
+    publicShell.hidden = false;
+    appShell.hidden = true;
+    footer.hidden = false;
+    document.body.classList.remove('app');
+  }
+
+  // scripts propios de la pantalla
+  var code = SCRIPTS[id];
+  if (code) { try { new Function(code)(); } catch (e) { console.error('Script de ' + id, e); } }
+
+  // ancla interna
+  if (anchor) {
+    var el = document.getElementById(anchor);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0 });
+  }
+}
+
+window.addEventListener('hashchange', render);
+
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a');
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  if (href.charAt(0) === '#' && href.indexOf('#/') !== 0) {
+    e.preventDefault();
+    var el = document.getElementById(href.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+window.CHARONT.boot();
+render();
+
+</script>
+</body></html>
