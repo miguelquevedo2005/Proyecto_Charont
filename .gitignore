@@ -1,0 +1,26 @@
+# Variables de entorno y credenciales (Seguridad)
+.env
+.env.local
+config.php
+db_config.json
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuraciones locales del editor (VS Code)
+.vscode/
+*.sublime-workspace
+
+# Logs y respaldos temporales
+*.log
+*.bak
+*.tmp
+*.sql.bak
+
+# Dependencias y caché (por si agregan backend en Python o Node)
+__pycache__/
+*.pyc
+venv/
+node_modules/
